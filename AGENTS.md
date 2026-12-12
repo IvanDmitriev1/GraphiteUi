@@ -1,6 +1,6 @@
 ﻿# GraphiteUi - Agent Playbook
 
-Field manual for contributors to the GraphiteUi Blazor UI library (targets .NET 10). Keep changes fast, safe, and compatible with static SSR + client enhancement, Interactive Server, and Interactive WebAssembly.
+Field manual for contributors to the GraphiteUi Blazor UI library (targets .NET 11). Keep changes fast, safe, and compatible with static SSR + client enhancement, Interactive Server, and Interactive WebAssembly.
 
 ## Scope & Goals
 - Ship cohesive, high-quality components with minimal allocations and predictable performance.
@@ -37,7 +37,7 @@ Field manual for contributors to the GraphiteUi Blazor UI library (targets .NET 
 - `GraphiteUi.Benchmarks/**` - performance experiments.
 
 ## Build & Tooling
-- Prerequisite: .NET 10 SDK.
+- Prerequisite: .NET 11 SDK.
 - Required before merge: `dotnet build GraphiteUi.sln`
 - Optional: build docs app when UX/samples changed.
 - Library CSS sources are checked in; generated docs CSS is build output. No required formatting tool.

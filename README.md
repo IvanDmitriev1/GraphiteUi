@@ -1,6 +1,6 @@
 # GraphiteUi
 
-Blazor UI component library targeting .NET 10, with support for static SSR and interactive rendering.
+Blazor UI component library targeting .NET 11, with support for static SSR and interactive rendering.
 
 - [docs/API.md](docs/API.md) - component and parameter reference, services, theme tokens, and known gaps.
 - [AGENTS.md](AGENTS.md) - contributor playbook and conventions.

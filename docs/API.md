@@ -1,6 +1,6 @@
 # GraphiteUi — API Reference
 
-Blazor Razor Class Library, `net10.0`, `PackageId GraphiteUi`.
+Blazor Razor Class Library, `net11.0`, `PackageId GraphiteUi`.
 
 - Works in **static SSR**, **Interactive Server**, and **Interactive WebAssembly**. Most components render usable markup under static SSR and are enhanced by JS after load.
 - **Generate CSS during the consuming application's server build.** Import Tailwind first, then the copied `Styles/graphite-ui.css` entrypoint. It imports GraphiteUi's theme and per-family component CSS. The package ships CSS source files; generated application stylesheets are build output. The docs app's `Tailwindcss.targets` and `wwwroot/styles/app.css` demonstrate this pipeline.

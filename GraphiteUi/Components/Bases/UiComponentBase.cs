@@ -8,6 +8,8 @@ namespace GraphiteUi.Components.Bases;
 /// </summary>
 public abstract class UiComponentBase : ComponentBase, IUiComponent
 {
+    private ElementReference? _elementReference;
+
     /// <summary>
     /// Gets or sets an HTML tag of the component.
     /// </summary>
@@ -33,7 +35,16 @@ public abstract class UiComponentBase : ComponentBase, IUiComponent
     /// </para>
     /// </summary>
     [DisallowNull]
-    public ElementReference? ElementReference { get; protected set; }
+    public ElementReference? ElementReference
+    {
+        get => RootComponent?.ElementReference ?? _elementReference;
+        protected set => _elementReference = value;
+    }
+
+    /// <summary>
+    /// Gets or sets the inner component that owns the root element, for components that wrap another component.
+    /// </summary>
+    protected UiComponentBase? RootComponent { get; set; }
 
     /// <summary>
     /// Triggers a re-render of the component.

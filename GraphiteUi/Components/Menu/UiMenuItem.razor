@@ -2,11 +2,13 @@
 @inherits UiComponentBase
 
 <UiComponent As="@ResolvedAs"
+             @ref="RootComponent"
              Class="@Class"
              DataUi="menu-item"
              data-part="root"
              data-disabled="@Disabled.ToAttributeValue()"
              data-slot="menu-item"
+             type="@(ResolvedAs == "button" ? "button" : null)"
              disabled="@(ResolvedAs == "button" ? Disabled : null)"
              href="@ResolvedHref"
              target="@Target"

@@ -4,6 +4,8 @@ let activeScrollLocks = 0;
 let previousBodyOverflow = '';
 
 const dialogStateByDialog = new WeakMap();
+const openDialogs = new Set();
+let removalObserver = null;
 
 function lockScroll() {
     if (activeScrollLocks === 0) {
@@ -38,6 +40,37 @@ function isOutsideDialog(dialog, event) {
     );
 }
 
+function isBackdropClick(dialog, event) {
+    return event.target === dialog && isOutsideDialog(dialog, event);
+}
+
+// Blazor can remove a dialog element without it ever firing `close`, which would leak the scroll lock.
+function cleanupRemovedDialogs() {
+    for (const dialog of Array.from(openDialogs)) {
+        if (!dialog.isConnected) {
+            cleanupDialog(dialog);
+        }
+    }
+}
+
+function watchDialogRemoval(dialog) {
+    openDialogs.add(dialog);
+
+    if (!removalObserver) {
+        removalObserver = new MutationObserver(cleanupRemovedDialogs);
+        removalObserver.observe(document.body, { childList: true, subtree: true });
+    }
+}
+
+function unwatchDialogRemoval(dialog) {
+    openDialogs.delete(dialog);
+
+    if (openDialogs.size === 0 && removalObserver) {
+        removalObserver.disconnect();
+        removalObserver = null;
+    }
+}
+
 function cleanupDialog(dialog) {
     const state = dialogStateByDialog.get(dialog);
     if (!state) {
@@ -46,9 +79,11 @@ function cleanupDialog(dialog) {
 
     clearTimeout(state.overlayTimerId);
     dialog.removeEventListener('keydown', state.onKeyDown);
+    dialog.removeEventListener('pointerdown', state.onPointerDown);
     dialog.removeEventListener('click', state.onOverlayClick);
 
     dialogStateByDialog.delete(dialog);
+    unwatchDialogRemoval(dialog);
     unlockScroll();
 }
 
@@ -61,14 +96,21 @@ export function openModalDialog(dialog, dismissOnOverlayClick, closeOnEscape) {
 
     const state = {
         overlayTimerId: 0,
+        pointerDownOnBackdrop: false,
         onKeyDown: (event) => {
             if (event.key === 'Escape' && closeOnEscape === false) {
                 event.preventDefault();
                 event.stopPropagation();
             }
         },
+        onPointerDown: (event) => {
+            state.pointerDownOnBackdrop = isBackdropClick(dialog, event);
+        },
         onOverlayClick: (event) => {
-            if (isOutsideDialog(dialog, event)) {
+            const closeRequested = state.pointerDownOnBackdrop && isBackdropClick(dialog, event);
+            state.pointerDownOnBackdrop = false;
+
+            if (closeRequested) {
                 dialog.close();
             }
         }
@@ -85,6 +127,7 @@ export function openModalDialog(dialog, dismissOnOverlayClick, closeOnEscape) {
     );
 
     if (dismissOnOverlayClick) {
+        dialog.addEventListener('pointerdown', state.onPointerDown);
         state.overlayTimerId = window.setTimeout(() => {
             dialog.addEventListener('click', state.onOverlayClick);
             state.overlayTimerId = 0;
@@ -93,6 +136,7 @@ export function openModalDialog(dialog, dismissOnOverlayClick, closeOnEscape) {
 
     dialog.showModal();
     lockScroll();
+    watchDialogRemoval(dialog);
 }
 
 // Compatibility alias for existing C# interop calls.
