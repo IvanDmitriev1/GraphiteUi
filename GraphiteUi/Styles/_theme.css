@@ -16,60 +16,64 @@
     --popup-content-duration: 240ms;
     --popup-easing: cubic-bezier(0.16, 1, 0.3, 1);
 
-    /* Page + surfaces. Explicit values, not alpha overlays — that is what keeps
-       surface1 and surface2 from composing to the same color. */
-    --graphite-background: #FCFCFC;
-    --graphite-foreground: #1C1B1D;
-    --graphite-surface1: #F4F4F4;
-    --graphite-surface1-foreground: #1C1B1D;
-    --graphite-surface2: #EBEBEB;
-    --graphite-surface2-foreground: #1C1B1D;
-    /* Floating layers are the brightest surface; their border and shadow give the edge. */
-    --graphite-surface3: #FEFEFE;
-    --graphite-surface3-foreground: #1C1B1D;
+    /* Page + surfaces: "Paper". A warm off-white page, generated with Adobe
+       Leonardo (OKLCH) from one warm-gray key. The page is the dimmest layer:
+       inputs (surface1) and floating layers (surface3) sit brighter on it, the
+       way paper does; surface2 is the one sunken fill. The dark theme stacks the
+       other way, which is why the two themes are not inversions of each other.
+       Explicit values, not alpha overlays — that is what keeps surface1 and
+       surface2 from composing to the same color. */
+    --graphite-background: #F3F2F1;
+    --graphite-foreground: #201D1A;
+    --graphite-surface1: #F8F8F7;
+    --graphite-surface1-foreground: #201D1A;
+    --graphite-surface2: #ECEBE9;
+    --graphite-surface2-foreground: #201D1A;
+    --graphite-surface3: #FCFBFB;
+    --graphite-surface3-foreground: #201D1A;
 
-    /* Neutral overlay ramp: black-on-light. Light values are tuned steps, so
-       suffixes are not exact alpha percentages (neutral-10 is 8%, neutral-50 62%).
-       The ramp flips polarity per theme, keeping semantic roles correct without
-       a dark: variant. neutral-50 (subtle text, ~4.9:1) sits clearly below
-       neutral-60 (muted text, ~7.6:1) so the two text steps read as different. */
-    --graphite-neutral-5: rgba(28, 27, 29, 0.04);
-    --graphite-neutral-10: rgba(28, 27, 29, 0.08);
-    --graphite-neutral-15: rgba(28, 27, 29, 0.12);
-    --graphite-neutral-20: rgba(28, 27, 29, 0.16);
-    --graphite-neutral-30: rgba(28, 27, 29, 0.28);
-    --graphite-neutral-50: rgba(28, 27, 29, 0.62);
-    --graphite-neutral-60: rgba(28, 27, 29, 0.78);
-    --graphite-neutral-70: rgba(28, 27, 29, 0.86);
+    /* Neutral overlay ramp: warm ink on paper. Suffixes are tuned steps, not exact
+       alpha percentages: neutral-30 (disabled text) is solved for 2:1, neutral-50
+       (subtle text) for 4.8:1, neutral-60 (muted text) for 7.4:1 and neutral-70
+       for 10:1 against the page. The ramp flips polarity per theme, keeping
+       semantic roles correct without a dark: variant. */
+    --graphite-neutral-5: rgba(32, 29, 26, 0.04);
+    --graphite-neutral-10: rgba(32, 29, 26, 0.08);
+    --graphite-neutral-15: rgba(32, 29, 26, 0.12);
+    --graphite-neutral-20: rgba(32, 29, 26, 0.16);
+    --graphite-neutral-30: rgba(32, 29, 26, 0.32);
+    --graphite-neutral-50: rgba(32, 29, 26, 0.64);
+    --graphite-neutral-60: rgba(32, 29, 26, 0.77);
+    --graphite-neutral-70: rgba(32, 29, 26, 0.86);
     --graphite-neutral: var(--graphite-neutral-10);
     --graphite-neutral-foreground: var(--graphite-foreground);
 
-    /* Inverse overlay ramp: white-on-light. */
-    --graphite-overlay-5: rgba(231, 232, 235, 0.05);
-    --graphite-overlay-10: rgba(231, 232, 235, 0.10);
-    --graphite-overlay-15: rgba(231, 232, 235, 0.15);
-    --graphite-overlay-20: rgba(231, 232, 235, 0.20);
-    --graphite-overlay-30: rgba(231, 232, 235, 0.30);
-    --graphite-overlay-50: rgba(231, 232, 235, 0.50);
-    --graphite-overlay-90: rgba(231, 232, 235, 0.90);
+    /* Inverse overlay ramp: paper-white on light. */
+    --graphite-overlay-5: rgba(252, 251, 251, 0.05);
+    --graphite-overlay-10: rgba(252, 251, 251, 0.10);
+    --graphite-overlay-15: rgba(252, 251, 251, 0.15);
+    --graphite-overlay-20: rgba(252, 251, 251, 0.20);
+    --graphite-overlay-30: rgba(252, 251, 251, 0.30);
+    --graphite-overlay-50: rgba(252, 251, 251, 0.50);
+    --graphite-overlay-90: rgba(252, 251, 251, 0.90);
     --graphite-overlay: var(--graphite-overlay-90);
     --graphite-overlay-foreground: var(--graphite-foreground);
 
     --graphite-divider: var(--graphite-neutral-10);
-    --graphite-scrim: rgba(39, 40, 44, 0.38);
+    --graphite-scrim: rgba(32, 29, 26, 0.38);
 
     /* Border for interactive controls — inputs, checkboxes, radios, switches,
        triggers. WCAG 1.4.11 wants 3:1 for a control's visual boundary, and the
-       decorative neutral hairline only reaches 1.19:1 against the page. Kept
+       decorative neutral hairline only reaches 1.17:1 against the page. Kept
        separate so containers can stay subtle. */
-    --graphite-control-border: rgba(28, 27, 29, 0.54);
+    --graphite-control-border: rgba(32, 29, 26, 0.49);
 
     /* Skeleton shimmer sweep */
-    --graphite-shimmer-from: rgba(28, 27, 29, 0.03);
-    --graphite-shimmer-via: rgba(28, 27, 29, 0.09);
+    --graphite-shimmer-from: rgba(32, 29, 26, 0.03);
+    --graphite-shimmer-via: rgba(32, 29, 26, 0.08);
 
-    /* ---- Accent ramp: graphite, not a hue. Primary is near-black in light and
-            neutral white in dark. The ramp is shared by both themes.
+    /* ---- Accent ramp: graphite, not a hue. Primary is warm near-black in light
+            and neutral white in dark. The ramp is shared by both themes.
 
             To rebrand with a real hue, replace these eleven values and set
             --graphite-accent / -foreground in both this file and _dark.css. ---- */
@@ -85,73 +89,71 @@
     --graphite-accent-900: #262A31;
     --graphite-accent-950: #1F2329;
 
-    --graphite-accent: #1C1B1D;
-    --graphite-accent-foreground: #F6F6F4;
-    --graphite-accent-hover: #2B292D;
-    --graphite-accent-active: #39363C;
-    --graphite-accent-subtle: var(--graphite-accent-100);
-    --graphite-accent-subtle-foreground: #1C1B1D;
-    --graphite-accent-border: var(--graphite-accent-300);
+    --graphite-accent: #201D1A;
+    --graphite-accent-foreground: #FCFBFB;
+    --graphite-accent-hover: #2F2C29;
+    --graphite-accent-active: #3C3937;
+    --graphite-accent-subtle: #E4E1DE;
+    --graphite-accent-subtle-foreground: #201D1A;
+    --graphite-accent-border: #CBC7C1;
 
-    --graphite-focus: #1C1B1D;
+    --graphite-focus: #201D1A;
 
-    /* ---- Semantic fills ----
-       Generated by target contrast against the page with Adobe Leonardo (OKLCH).
-       Light fills carry a white label (warning keeps a dark one); -subtle-foreground
-       text sits at 7:1. Danger (6.7:1) and success (5.0:1) differ in lightness, not
-       hue alone. States move away from the label: oklab mix 88% hover / 78% active,
-       toward black under a white label, toward white under warning's dark label. */
-    --graphite-success: #157E49;
-    --graphite-success-foreground: #FAFAF8;
-    --graphite-success-subtle: #E8F5EC;
-    --graphite-success-subtle-foreground: #0E6439;
-    --graphite-success-border: #A8D5B6;
-    --graphite-success-hover: #10693C;
-    --graphite-success-active: #0C5932;
+    /* ---- Semantic fills: soft solids ----
+       Pastel fills with the dark ink label (7.9–10.3:1), like the dark theme.
+       Hover and active darken the fill slightly (oklab 7% / 14% toward black) so
+       the button gets stronger instead of fading into the page; labels stay at
+       6.5:1 or more. -subtle is 55% of the fill mixed into the page; -border is
+       90%. -subtle-foreground was generated with Adobe Leonardo: 7:1 against the
+       page (7.9:1 for danger and info), which keeps it at 4.5:1 or more on the
+       tint's hover and active mixes too. */
+    --graphite-success: #86D9A6;
+    --graphite-success-foreground: #201D1A;
+    --graphite-success-hover: #79C596;
+    --graphite-success-active: #6DB187;
+    --graphite-success-subtle: #BAE5C8;
+    --graphite-success-subtle-foreground: #0E5E35;
+    --graphite-success-border: #92DCAD;
 
-    --graphite-warning: #DB7905;
-    --graphite-warning-foreground: #1C1B1D;
-    --graphite-warning-subtle: #FFF9D1;
-    --graphite-warning-subtle-foreground: #874507;
-    --graphite-warning-border: #E8D769;
-    --graphite-warning-hover: #E18A3D;
-    --graphite-warning-active: #E59857;
+    --graphite-warning: #F6C453;
+    --graphite-warning-foreground: #201D1A;
+    --graphite-warning-hover: #DFB24B;
+    --graphite-warning-active: #C9A042;
+    --graphite-warning-subtle: #F5DAA2;
+    --graphite-warning-subtle-foreground: #804107;
+    --graphite-warning-border: #F6C968;
 
-    --graphite-danger: #B02021;
-    --graphite-danger-foreground: #FFFFFF;
-    --graphite-danger-subtle: #FEF2F2;
-    --graphite-danger-subtle-foreground: #A72122;
-    --graphite-danger-border: #FECACA;
+    --graphite-danger: #F29A94;
+    --graphite-danger-foreground: #201D1A;
+    --graphite-danger-hover: #DC8B86;
+    --graphite-danger-active: #C67D78;
+    --graphite-danger-subtle: #F5C2BD;
+    --graphite-danger-subtle-foreground: #8E2020;
+    --graphite-danger-border: #F3A39D;
 
-    --graphite-info: #245DE3;
-    --graphite-info-foreground: #FFFFFF;
-    --graphite-info-subtle: #EFF6FF;
-    --graphite-info-subtle-foreground: #254DBF;
-    --graphite-info-border: #BFDBFE;
+    --graphite-info: #93B8F5;
+    --graphite-info-foreground: #201D1A;
+    --graphite-info-hover: #85A7DF;
+    --graphite-info-active: #7796C8;
+    --graphite-info-subtle: #BED2F4;
+    --graphite-info-subtle-foreground: #2243A0;
+    --graphite-info-border: #9DBEF5;
 
-    /* Shadows (light). _dark.css ships much heavier values. */
-    --graphite-shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-    --graphite-shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.10), 0 1px 2px -1px rgba(0, 0, 0, 0.10);
-    --graphite-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.10), 0 2px 4px -2px rgba(0, 0, 0, 0.10);
-    --graphite-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.10), 0 4px 6px -4px rgba(0, 0, 0, 0.10);
-    --graphite-shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.10), 0 8px 10px -6px rgba(0, 0, 0, 0.10);
-    --graphite-shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    /* Shadows (light): warm-tinted, not pure black, to sit on paper. _dark.css
+       ships much heavier values. */
+    --graphite-shadow-xs: 0 1px 2px 0 rgba(41, 32, 23, 0.06);
+    --graphite-shadow-sm: 0 1px 3px 0 rgba(41, 32, 23, 0.10), 0 1px 2px -1px rgba(41, 32, 23, 0.08);
+    --graphite-shadow-md: 0 4px 6px -1px rgba(41, 32, 23, 0.10), 0 2px 4px -2px rgba(41, 32, 23, 0.08);
+    --graphite-shadow-lg: 0 10px 15px -3px rgba(41, 32, 23, 0.10), 0 4px 6px -4px rgba(41, 32, 23, 0.08);
+    --graphite-shadow-xl: 0 20px 25px -5px rgba(41, 32, 23, 0.10), 0 8px 10px -6px rgba(41, 32, 23, 0.08);
+    --graphite-shadow-2xl: 0 25px 50px -12px rgba(41, 32, 23, 0.22);
 
     /* ---- INTERACTION STATE TOKENS ------------------------------------------
-       Danger and info states are formulas; accent and success/warning states
-       are explicit palette values. */
+       Light states are explicit palette values (above). _dark.css computes its
+       danger/info states from these mix targets. */
     --graphite-tint-toward-dark: #000000;
     --graphite-tint-toward-light: #FFFFFF;
-
-    --graphite-danger-hover: color-mix(in oklab, var(--graphite-danger) 88%, var(--graphite-tint-toward-dark));
-    --graphite-danger-active: color-mix(in oklab, var(--graphite-danger) 78%, var(--graphite-tint-toward-dark));
-
-    --graphite-info-hover: color-mix(in oklab, var(--graphite-info) 88%, var(--graphite-tint-toward-dark));
-    --graphite-info-active: color-mix(in oklab, var(--graphite-info) 78%, var(--graphite-tint-toward-dark));
-
 }
-
-/* Accent and success/warning use explicit states; danger/info retain formulas. */
 
 /* ---- THEME (static, inline) ------------------------------------------- */
 @theme static inline {
