@@ -1,7 +1,6 @@
 using Bunit;
 using GraphiteUi.Common;
 using GraphiteUi.Components;
-using Microsoft.AspNetCore.Components;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace GraphiteUi.Tests.Components;
@@ -33,7 +32,7 @@ public sealed class UiToastHostTests : GraphiteUiTestContext
         [.. cut.FindAll("[data-slot='toast-item'] [data-part='title']").Select(e => e.CompactText())];
 
     [Fact]
-    public void Render_Defaults_EmitsHostIdentity()
+    public void RenderDefaultsEmitsHostIdentity()
     {
         var cut = RenderHost();
 
@@ -51,7 +50,7 @@ public sealed class UiToastHostTests : GraphiteUiTestContext
     [InlineData(ToastPlacement.TopCenter, "top-center")]
     [InlineData(ToastPlacement.BottomRight, "bottom-right")]
     [InlineData((ToastPlacement)99, "top-right")]
-    public void Render_Placement_NormalizesAttribute(ToastPlacement placement, string expected)
+    public void RenderPlacementNormalizesAttribute(ToastPlacement placement, string expected)
     {
         var cut = RenderHost(ps => ps.Add(p => p.Placement, placement));
 
@@ -59,7 +58,7 @@ public sealed class UiToastHostTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Show_DefaultOptions_UsesDefaultDurationNotSticky()
+    public void ShowDefaultOptionsUsesDefaultDurationNotSticky()
     {
         var cut = RenderHost();
 
@@ -74,7 +73,7 @@ public sealed class UiToastHostTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Show_DangerWithoutDuration_IsStickyByDefault()
+    public void ShowDangerWithoutDurationIsStickyByDefault()
     {
         var cut = RenderHost();
 
@@ -88,7 +87,7 @@ public sealed class UiToastHostTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Show_DangerWithStickyDefaultOff_UsesDefaultDuration()
+    public void ShowDangerWithStickyDefaultOffUsesDefaultDuration()
     {
         var cut = RenderHost(ps => ps.Add(p => p.DangerStickyByDefault, false));
 
@@ -104,7 +103,7 @@ public sealed class UiToastHostTests : GraphiteUiTestContext
     [InlineData(1, "1", "false")]
     [InlineData(0, "0", "true")]
     [InlineData(-1, "0", "true")]
-    public void Show_ExplicitDuration_NormalizesDurationAndSticky(int durationMs, string expectedDuration, string expectedSticky)
+    public void ShowExplicitDurationNormalizesDurationAndSticky(int durationMs, string expectedDuration, string expectedSticky)
     {
         var cut = RenderHost();
 
@@ -116,7 +115,7 @@ public sealed class UiToastHostTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Show_InheritColor_NormalizesToPrimary()
+    public void ShowInheritColorNormalizesToPrimary()
     {
         var cut = RenderHost();
 
@@ -126,14 +125,14 @@ public sealed class UiToastHostTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Show_TitleAndContent_RenderInToast()
+    public void ShowTitleAndContentRenderInToast()
     {
         var cut = RenderHost();
 
         Show(cut, new ToastOptions
         {
             Title = "Saved",
-            Content = (RenderFragment)(b => b.AddContent(0, "All good"))
+            Content = b => b.AddContent(0, "All good")
         }, 1);
 
         Assert.Equal("Saved", cut.Find("[data-part='title']").CompactText());
@@ -141,7 +140,7 @@ public sealed class UiToastHostTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Show_ExceedingMaxVisible_DropsOldestWhenNewestOnTop()
+    public void ShowExceedingMaxVisibleDropsOldestWhenNewestOnTop()
     {
         var cut = RenderHost(ps => ps.Add(p => p.MaxVisible, 2));
 
@@ -153,7 +152,7 @@ public sealed class UiToastHostTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Show_NewestOnTopFalse_AppendsAndDropsFirst()
+    public void ShowNewestOnTopFalseAppendsAndDropsFirst()
     {
         var cut = RenderHost(ps => ps
             .Add(p => p.MaxVisible, 2)
@@ -167,7 +166,7 @@ public sealed class UiToastHostTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Show_MaxVisibleBelowOne_ClampsToOne()
+    public void ShowMaxVisibleBelowOneClampsToOne()
     {
         var cut = RenderHost(ps => ps.Add(p => p.MaxVisible, 0));
 
@@ -178,7 +177,7 @@ public sealed class UiToastHostTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Click_Dismiss_RemovesOnlyThatToast()
+    public void ClickDismissRemovesOnlyThatToast()
     {
         var cut = RenderHost();
         Show(cut, new ToastOptions { Title = "T1" }, 1);
@@ -190,7 +189,7 @@ public sealed class UiToastHostTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Show_AssignsIncrementingToastIds()
+    public void ShowAssignsIncrementingToastIds()
     {
         var cut = RenderHost(ps => ps.Add(p => p.NewestOnTop, false));
 
@@ -202,7 +201,7 @@ public sealed class UiToastHostTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public async Task Dispose_InvokesDestroyOnModule()
+    public async Task DisposeInvokesDestroyOnModule()
     {
         RenderHost();
 
@@ -212,7 +211,7 @@ public sealed class UiToastHostTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_ClassAndUnmatchedAttributes_PassThroughUnchanged()
+    public void RenderClassAndUnmatchedAttributesPassThroughUnchanged()
     {
         var cut = RenderHost(ps => ps
             .Add(p => p.Class, "toast-raw px-2")

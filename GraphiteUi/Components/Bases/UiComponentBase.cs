@@ -1,5 +1,5 @@
-using Microsoft.AspNetCore.Components;
 using System.Diagnostics.CodeAnalysis;
+using Microsoft.AspNetCore.Components;
 
 namespace GraphiteUi.Components.Bases;
 
@@ -8,8 +8,6 @@ namespace GraphiteUi.Components.Bases;
 /// </summary>
 public abstract class UiComponentBase : ComponentBase, IUiComponent
 {
-    private ElementReference? _elementReference;
-
     /// <summary>
     /// Gets or sets an HTML tag of the component.
     /// </summary>
@@ -37,8 +35,8 @@ public abstract class UiComponentBase : ComponentBase, IUiComponent
     [DisallowNull]
     public ElementReference? ElementReference
     {
-        get => RootComponent?.ElementReference ?? _elementReference;
-        protected set => _elementReference = value;
+        get => RootComponent?.ElementReference ?? field;
+        protected set;
     }
 
     /// <summary>

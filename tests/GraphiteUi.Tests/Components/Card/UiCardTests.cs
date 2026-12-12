@@ -6,7 +6,7 @@ namespace GraphiteUi.Tests.Components;
 public sealed class UiCardTests : GraphiteUiTestContext
 {
     [Fact]
-    public void Render_Defaults_EmitsBodyOnly()
+    public void RenderDefaultsEmitsBodyOnly()
     {
         var cut = Render<UiCard>(ps => ps.AddChildContent("Body"));
 
@@ -17,7 +17,7 @@ public sealed class UiCardTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_Title_RendersHeaderTitle()
+    public void RenderTitleRendersHeaderTitle()
     {
         var cut = Render<UiCard>(ps => ps.Add(p => p.Title, "T"));
 
@@ -25,7 +25,7 @@ public sealed class UiCardTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_HeaderContent_ReplacesTitle()
+    public void RenderHeaderContentReplacesTitle()
     {
         var cut = Render<UiCard>(ps => ps
             .Add(p => p.Title, "T")
@@ -36,7 +36,7 @@ public sealed class UiCardTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_WhitespaceTitleWithoutHeaderContent_OmitsHeader()
+    public void RenderWhitespaceTitleWithoutHeaderContentOmitsHeader()
     {
         var cut = Render<UiCard>(ps => ps.Add(p => p.Title, " "));
 
@@ -44,7 +44,7 @@ public sealed class UiCardTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_FooterContent_RendersFooterPart()
+    public void RenderFooterContentRendersFooterPart()
     {
         var cut = Render<UiCard>(ps => ps.Add(p => p.FooterContent, "F"));
 
@@ -52,7 +52,7 @@ public sealed class UiCardTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_ClassAndUnmatchedAttributes_PassThroughUnchanged()
+    public void RenderClassAndUnmatchedAttributesPassThroughUnchanged()
     {
         var cut = Render<UiCard>(ps => ps
             .Add(p => p.Class, "card-raw px-2 px-4")

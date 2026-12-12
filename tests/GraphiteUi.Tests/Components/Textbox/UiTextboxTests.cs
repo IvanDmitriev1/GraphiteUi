@@ -27,7 +27,7 @@ public sealed class UiTextboxTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_Defaults_EmitsNormalizedWrapperAndInput()
+    public void RenderDefaultsEmitsNormalizedWrapperAndInput()
     {
         var cut = RenderTextbox();
 
@@ -47,7 +47,7 @@ public sealed class UiTextboxTests : GraphiteUiTestContext
         Assert.Equal("false", input.GetAttribute("aria-invalid"));
         Assert.Equal("false", input.GetAttribute("aria-disabled"));
         Assert.Equal("false", input.GetAttribute("aria-readonly"));
-        Assert.StartsWith("graphite-input-", input.GetAttribute("id"));
+        Assert.StartsWith("graphite-input-", input.GetAttribute("id"), StringComparison.Ordinal);
         Assert.Empty(cut.FindAll("[data-part='label']"));
         Assert.Empty(cut.FindAll("[data-part='description']"));
     }
@@ -57,7 +57,7 @@ public sealed class UiTextboxTests : GraphiteUiTestContext
     [InlineData(Size.Medium, "medium")]
     [InlineData(Size.Large, "large")]
     [InlineData((Size)99, "medium")]
-    public void Render_Size_NormalizesAttribute(Size size, string expected)
+    public void RenderSizeNormalizesAttribute(Size size, string expected)
     {
         var cut = RenderTextbox(configure: ps => ps.Add(p => p.Size, size));
 
@@ -68,7 +68,7 @@ public sealed class UiTextboxTests : GraphiteUiTestContext
     [InlineData(InputType.Text, "text")]
     [InlineData(InputType.Password, "password")]
     [InlineData(InputType.Email, "email")]
-    public void Render_Type_MapsToHtmlType(InputType type, string expected)
+    public void RenderTypeMapsToHtmlType(InputType type, string expected)
     {
         var cut = RenderTextbox(configure: ps => ps.Add(p => p.Type, type));
 
@@ -76,7 +76,7 @@ public sealed class UiTextboxTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_UnknownType_Throws()
+    public void RenderUnknownTypeThrows()
     {
         Assert.Throws<ArgumentOutOfRangeException>(
             () => RenderTextbox(configure: ps => ps.Add(p => p.Type, (InputType)99)));
@@ -87,7 +87,7 @@ public sealed class UiTextboxTests : GraphiteUiTestContext
     [InlineData("x", null, "true")]
     [InlineData(null, "p", "true")]
     [InlineData("  ", "  ", "false")]
-    public void Render_PlaceholderOrValue_SetsDataActive(string? value, string? placeholder, string expectedActive)
+    public void RenderPlaceholderOrValueSetsDataActive(string? value, string? placeholder, string expectedActive)
     {
         var cut = RenderTextbox(value, configure: ps => ps.Add(p => p.Placeholder, placeholder));
 
@@ -96,7 +96,7 @@ public sealed class UiTextboxTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_Label_RendersLabelLinkedToInput()
+    public void RenderLabelRendersLabelLinkedToInput()
     {
         var cut = RenderTextbox(configure: ps => ps.Add(p => p.Label, "Name"));
 
@@ -108,7 +108,7 @@ public sealed class UiTextboxTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_AriaLabelAttributeWithoutLabel_FallsBackToAriaLabel()
+    public void RenderAriaLabelAttributeWithoutLabelFallsBackToAriaLabel()
     {
         var cut = RenderTextbox(configure: ps => ps.AddUnmatched("aria-label", "Search"));
 
@@ -116,7 +116,7 @@ public sealed class UiTextboxTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_Description_RendersAndAssociatesDescription()
+    public void RenderDescriptionRendersAndAssociatesDescription()
     {
         var cut = RenderTextbox(configure: ps => ps
             .Add(p => p.Description, "Help")
@@ -131,7 +131,7 @@ public sealed class UiTextboxTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_LabelAndDescription_LinksForAndMergesAriaDescribedBy()
+    public void RenderLabelAndDescriptionLinksForAndMergesAriaDescribedBy()
     {
         var cut = RenderTextbox(configure: ps => ps
             .Add(p => p.Label, "Tracking")
@@ -145,7 +145,7 @@ public sealed class UiTextboxTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_DescriptionWithExistingAriaDescribedBy_AppendsDescriptionId()
+    public void RenderDescriptionWithExistingAriaDescribedByAppendsDescriptionId()
     {
         var cut = RenderTextbox(configure: ps => ps
             .Add(p => p.Description, "Help")
@@ -156,7 +156,7 @@ public sealed class UiTextboxTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_Disabled_SetsDisabledAttributes()
+    public void RenderDisabledSetsDisabledAttributes()
     {
         var cut = RenderTextbox(configure: ps => ps.Add(p => p.Disabled, true));
 
@@ -167,7 +167,7 @@ public sealed class UiTextboxTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_ReadOnly_SetsReadOnlyAttributes()
+    public void RenderReadOnlySetsReadOnlyAttributes()
     {
         var cut = RenderTextbox(configure: ps => ps.Add(p => p.ReadOnly, true));
 
@@ -178,7 +178,7 @@ public sealed class UiTextboxTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_Required_SetsRequiredAttribute()
+    public void RenderRequiredSetsRequiredAttribute()
     {
         var cut = RenderTextbox(configure: ps => ps.Add(p => p.Required, true));
 
@@ -186,7 +186,7 @@ public sealed class UiTextboxTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public async Task Render_InvalidField_SetsAriaInvalid()
+    public async Task RenderInvalidFieldSetsAriaInvalid()
     {
         var model = new ChoiceModel();
         var editContext = new EditContext(model);
@@ -203,7 +203,7 @@ public sealed class UiTextboxTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_WithoutEditContext_BindsAndReportsValid()
+    public void RenderWithoutEditContextBindsAndReportsValid()
     {
         string? captured = null;
 
@@ -215,7 +215,7 @@ public sealed class UiTextboxTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Input_WithValue_InvokesValueChanged()
+    public void InputWithValueInvokesValueChanged()
     {
         string? captured = null;
 
@@ -228,7 +228,7 @@ public sealed class UiTextboxTests : GraphiteUiTestContext
     [Theory]
     [InlineData(true, false)]
     [InlineData(false, true)]
-    public void Input_WhenDisabledOrReadOnly_DoesNotInvokeValueChanged(bool disabled, bool readOnly)
+    public void InputWhenDisabledOrReadOnlyDoesNotInvokeValueChanged(bool disabled, bool readOnly)
     {
         var calls = 0;
 
@@ -243,7 +243,7 @@ public sealed class UiTextboxTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_ClassAndUnmatchedAttributes_PassThroughUnchanged()
+    public void RenderClassAndUnmatchedAttributesPassThroughUnchanged()
     {
         var cut = RenderTextbox(configure: ps => ps
             .Add(p => p.Class, "field-raw px-2 px-4")

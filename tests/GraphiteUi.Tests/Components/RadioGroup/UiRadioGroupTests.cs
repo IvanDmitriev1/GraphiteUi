@@ -12,9 +12,9 @@ public sealed class UiRadioGroupTests : GraphiteUiTestContext
         foreach (var (value, disabled) in items)
         {
             builder.OpenComponent<UiRadio<TValue>>(0);
-            builder.AddComponentParameter(1, nameof(UiRadio<TValue>.Value), value);
-            builder.AddComponentParameter(2, nameof(UiRadio<TValue>.Disabled), disabled);
-            builder.AddComponentParameter(3, nameof(UiRadio<TValue>.ChildContent),
+            builder.AddComponentParameter(1, nameof(UiRadio<>.Value), value);
+            builder.AddComponentParameter(2, nameof(UiRadio<>.Disabled), disabled);
+            builder.AddComponentParameter(3, nameof(UiRadio<>.ChildContent),
                 (RenderFragment)(content => content.AddContent(0, $"Label {value}")));
             builder.CloseComponent();
         }
@@ -41,7 +41,7 @@ public sealed class UiRadioGroupTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_Defaults_EmitsRootAndHiddenFormValue()
+    public void RenderDefaultsEmitsRootAndHiddenFormValue()
     {
         var cut = RenderGroup();
 
@@ -67,7 +67,7 @@ public sealed class UiRadioGroupTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_Value_ChecksMatchingRadioOnly()
+    public void RenderValueChecksMatchingRadioOnly()
     {
         var cut = RenderGroup(value: "b");
 
@@ -78,7 +78,7 @@ public sealed class UiRadioGroupTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_RadioInputs_ShareGroupNameDerivedFromHiddenName()
+    public void RenderRadioInputsShareGroupNameDerivedFromHiddenName()
     {
         var cut = RenderGroup();
 
@@ -87,7 +87,7 @@ public sealed class UiRadioGroupTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Change_SelectingRadio_InvokesValueChanged()
+    public void ChangeSelectingRadioInvokesValueChanged()
     {
         string? captured = null;
         var cut = RenderGroup(value: "a", onChanged: v => captured = v);
@@ -98,7 +98,7 @@ public sealed class UiRadioGroupTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Change_WhenReadOnly_DoesNotInvokeValueChanged()
+    public void ChangeWhenReadOnlyDoesNotInvokeValueChanged()
     {
         int changes = 0;
         var cut = RenderGroup(onChanged: _ => changes++, configure: ps => ps.Add(p => p.ReadOnly, true));
@@ -110,7 +110,7 @@ public sealed class UiRadioGroupTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Change_WhenGroupDisabled_DoesNotInvokeValueChanged()
+    public void ChangeWhenGroupDisabledDoesNotInvokeValueChanged()
     {
         int changes = 0;
         var cut = RenderGroup(onChanged: _ => changes++, configure: ps => ps.Add(p => p.Disabled, true));
@@ -123,14 +123,14 @@ public sealed class UiRadioGroupTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_IntegerValues_BindsTypedValue()
+    public void RenderIntegerValuesBindsTypedValue()
     {
         var model = new ChoiceModel();
         int? captured = null;
         var cut = Render<UiRadioGroup<int>>(ps => ps
             .Add(p => p.Value, model.Number)
             .Add(p => p.ValueExpression, () => model.Number)
-            .Add(p => p.ValueChanged, (int v) => captured = v)
+            .Add(p => p.ValueChanged, v => captured = v)
             .Add(p => p.ChildContent, Radios((1, false), (2, false), (3, false))));
 
         Assert.Equal("2", cut.Find("input[type='hidden']").GetAttribute("value"));
@@ -141,7 +141,7 @@ public sealed class UiRadioGroupTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public async Task Render_InvalidField_SetsAriaInvalidAndControlInvalid()
+    public async Task RenderInvalidFieldSetsAriaInvalidAndControlInvalid()
     {
         var model = new ChoiceModel();
         var editContext = new EditContext(model);
@@ -158,7 +158,7 @@ public sealed class UiRadioGroupTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_WithoutEditContext_BindsAndReportsValid()
+    public void RenderWithoutEditContextBindsAndReportsValid()
     {
         string? captured = null;
 
@@ -170,7 +170,7 @@ public sealed class UiRadioGroupTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_ClassAndUnmatchedAttributes_PassThroughUnchanged()
+    public void RenderClassAndUnmatchedAttributesPassThroughUnchanged()
     {
         var cut = RenderGroup(configure: ps => ps
             .Add(p => p.Class, "rg-raw px-2")
@@ -182,13 +182,13 @@ public sealed class UiRadioGroupTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_RadioValueKey_OverridesInputValue()
+    public void RenderRadioValueKeyOverridesInputValue()
     {
         var cut = RenderGroup(radios: builder =>
         {
             builder.OpenComponent<UiRadio<string>>(0);
-            builder.AddComponentParameter(1, nameof(UiRadio<string>.Value), "a");
-            builder.AddComponentParameter(2, nameof(UiRadio<string>.ValueKey), "key-1");
+            builder.AddComponentParameter(1, nameof(UiRadio<>.Value), "a");
+            builder.AddComponentParameter(2, nameof(UiRadio<>.ValueKey), "key-1");
             builder.CloseComponent();
         });
 
@@ -196,7 +196,7 @@ public sealed class UiRadioGroupTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_PerRadioDisabled_DisablesOnlyThatRadio()
+    public void RenderPerRadioDisabledDisablesOnlyThatRadio()
     {
         var cut = RenderGroup(radios: Radios(("a", false), ("b", true), ("c", false)));
 
@@ -208,7 +208,7 @@ public sealed class UiRadioGroupTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_RadioChildContent_RendersLabelPart()
+    public void RenderRadioChildContentRendersLabelPart()
     {
         var cut = RenderGroup();
 
@@ -216,11 +216,11 @@ public sealed class UiRadioGroupTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_RadioOutsideGroup_Throws()
+    public void RenderRadioOutsideGroupThrows()
     {
         var ex = Assert.Throws<InvalidOperationException>(
             () => Render<UiRadio<string>>(ps => ps.Add(p => p.Value, "a")));
 
-        Assert.Contains("must be nested inside", ex.Message);
+        Assert.Contains("must be nested inside", ex.Message, StringComparison.Ordinal);
     }
 }

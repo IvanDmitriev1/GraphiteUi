@@ -7,7 +7,7 @@ namespace GraphiteUi.Tests.Components;
 public sealed class UiTooltipTests : GraphiteUiTestContext
 {
     [Fact]
-    public void Render_Defaults_EmitsRootWithoutBubble()
+    public void RenderDefaultsEmitsRootWithoutBubble()
     {
         var cut = Render<UiTooltip>(ps => ps.AddChildContent("Hover"));
 
@@ -22,7 +22,7 @@ public sealed class UiTooltipTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_Text_RendersBubble()
+    public void RenderTextRendersBubble()
     {
         var cut = Render<UiTooltip>(ps => ps.Add(p => p.Text, "Tip"));
 
@@ -33,7 +33,7 @@ public sealed class UiTooltipTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_WhitespaceText_OmitsBubble()
+    public void RenderWhitespaceTextOmitsBubble()
     {
         var cut = Render<UiTooltip>(ps => ps.Add(p => p.Text, " "));
 
@@ -45,7 +45,7 @@ public sealed class UiTooltipTests : GraphiteUiTestContext
     [InlineData(Align.Center, "center", "Center")]
     [InlineData(Align.End, "end", "End")]
     [InlineData((Align)99, "center", "99")]
-    public void Render_Align_NormalizesAttribute(Align align, string expected, string expectedRuntimeValue)
+    public void RenderAlignNormalizesAttribute(Align align, string expected, string expectedRuntimeValue)
     {
         var cut = Render<UiTooltip>(ps => ps.Add(p => p.Align, align));
 
@@ -56,7 +56,7 @@ public sealed class UiTooltipTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_Bottom_SetsDataBottomTrue()
+    public void RenderBottomSetsDataBottomTrue()
     {
         var cut = Render<UiTooltip>(ps => ps.Add(p => p.Bottom, true));
 
@@ -64,7 +64,7 @@ public sealed class UiTooltipTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_ClassAndUnmatchedAttributes_PassThroughUnchanged()
+    public void RenderClassAndUnmatchedAttributesPassThroughUnchanged()
     {
         var cut = Render<UiTooltip>(ps => ps
             .Add(p => p.Class, "tooltip-raw px-2")

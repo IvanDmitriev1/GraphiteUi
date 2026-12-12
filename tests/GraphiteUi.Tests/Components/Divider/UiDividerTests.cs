@@ -6,7 +6,7 @@ namespace GraphiteUi.Tests.Components;
 public sealed class UiDividerTests : GraphiteUiTestContext
 {
     [Fact]
-    public void Render_Horizontal_RendersHr()
+    public void RenderHorizontalRendersHr()
     {
         var cut = Render<UiDivider>();
 
@@ -18,7 +18,7 @@ public sealed class UiDividerTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_Vertical_RendersSeparatorDiv()
+    public void RenderVerticalRendersSeparatorDiv()
     {
         var cut = Render<UiDivider>(ps => ps.Add(p => p.Vertical, true));
 
@@ -32,7 +32,7 @@ public sealed class UiDividerTests : GraphiteUiTestContext
     [Theory]
     [InlineData(true)]
     [InlineData(false)]
-    public void Render_ClassAndUnmatchedAttributes_PassThroughUnchanged(bool vertical)
+    public void RenderClassAndUnmatchedAttributesPassThroughUnchanged(bool vertical)
     {
         var cut = Render<UiDivider>(ps => ps
             .Add(p => p.Vertical, vertical)

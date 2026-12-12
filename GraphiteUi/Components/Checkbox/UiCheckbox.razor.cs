@@ -1,6 +1,6 @@
-using Microsoft.AspNetCore.Components;
-using System.Globalization;
 using System.Diagnostics.CodeAnalysis;
+using System.Globalization;
+using Microsoft.AspNetCore.Components;
 
 namespace GraphiteUi.Components;
 
@@ -14,7 +14,7 @@ public partial class UiCheckbox : UiInputBase<bool>
     protected override bool TryParseValueFromString(string? value, out bool result, [NotNullWhen(false)] out string? validationErrorMessage)
     {
         throw new NotSupportedException(
-            $"This component does not parse string inputs. " +
+            "This component does not parse string inputs. " +
             $"Bind to the '{nameof(CurrentValue)}' property, not '{nameof(CurrentValueAsString)}'.");
     }
 

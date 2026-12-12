@@ -1,5 +1,5 @@
 using Bunit;
-using GraphiteUI.Extensions;
+using GraphiteUi.Extensions;
 
 namespace GraphiteUi.Tests;
 

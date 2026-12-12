@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Components;
 
 namespace GraphiteUi.Components;
 
-public partial class DialogHost : UiComponentBase, IDisposable
+public sealed partial class DialogHost : UiComponentBase, IDisposable
 {
     [Inject] private IDialogService DialogService { get; set; } = null!;
 
@@ -28,7 +28,7 @@ public partial class DialogHost : UiComponentBase, IDisposable
         }
         catch (TaskCanceledException)
         {
-            return DialogResult<TResult>.Canceled;
+            return new DialogResult<TResult>(default, true);
         }
         finally
         {
@@ -70,6 +70,8 @@ public partial class DialogHost : UiComponentBase, IDisposable
         {
             instance.Close();
         }
+
+        GC.SuppressFinalize(this);
     }
 
     protected override void OnAfterRender(bool firstRender)

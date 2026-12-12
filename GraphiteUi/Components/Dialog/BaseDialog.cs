@@ -26,11 +26,23 @@ public abstract class BaseDialog : ComponentBase
     {
         await using var module = await JsRuntime.LoadModule("js/dialogInterop.js");
 
-        await module.InvokeVoidAsync(
-            "openModalDialog",
-            DialogInstance.DialogElementRef,
-            DialogInstance.Options.DismissOnOverlayClick,
-            DialogInstance.Options.CloseOnEscape);
+        if (module is null)
+        {
+            return;
+        }
+
+        try
+        {
+            await module.InvokeVoidAsync(
+                "openModalDialog",
+                DialogInstance.DialogElementRef,
+                DialogInstance.Options.DismissOnOverlayClick,
+                DialogInstance.Options.CloseOnEscape);
+        }
+        catch (JSDisconnectedException)
+        {
+            // Circuit disconnected; there is no UI left to update.
+        }
     }
 }
 

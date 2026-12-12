@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.Components;
 
 namespace GraphiteUi.Components;
 
-public partial class UiSelectItem<TValue> : ComponentBase, IDisposable
+public sealed partial class UiSelectItem<TValue> : ComponentBase, IDisposable
 {
     [CascadingParameter] internal UiSelect<TValue> Parent { get; set; } = default!;
 
@@ -40,6 +40,7 @@ public partial class UiSelectItem<TValue> : ComponentBase, IDisposable
 
     public void Dispose()
     {
-        Parent.UnregisterItem(Value);
+        UiSelect<TValue>.UnregisterItem();
+        GC.SuppressFinalize(this);
     }
 }

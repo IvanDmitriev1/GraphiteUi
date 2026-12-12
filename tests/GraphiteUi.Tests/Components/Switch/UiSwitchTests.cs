@@ -25,7 +25,7 @@ public sealed class UiSwitchTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_Defaults_EmitsUncheckedState()
+    public void RenderDefaultsEmitsUncheckedState()
     {
         var cut = RenderSwitch();
 
@@ -50,7 +50,7 @@ public sealed class UiSwitchTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_ValueTrue_SetsCheckedAndDataChecked()
+    public void RenderValueTrueSetsCheckedAndDataChecked()
     {
         var cut = RenderSwitch(value: true);
 
@@ -59,7 +59,7 @@ public sealed class UiSwitchTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Change_ToTrue_InvokesValueChanged()
+    public void ChangeToTrueInvokesValueChanged()
     {
         bool? captured = null;
         var cut = RenderSwitch(onChanged: v => captured = v);
@@ -70,7 +70,7 @@ public sealed class UiSwitchTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Change_WhenReadOnly_DoesNotInvokeValueChanged()
+    public void ChangeWhenReadOnlyDoesNotInvokeValueChanged()
     {
         int changes = 0;
         var cut = RenderSwitch(onChanged: _ => changes++, configure: ps => ps.Add(p => p.ReadOnly, true));
@@ -81,7 +81,7 @@ public sealed class UiSwitchTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_Disabled_SetsDisabledAttributes()
+    public void RenderDisabledSetsDisabledAttributes()
     {
         var cut = RenderSwitch(configure: ps => ps.Add(p => p.Disabled, true));
 
@@ -92,7 +92,7 @@ public sealed class UiSwitchTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_ReadOnly_SetsReadOnlyAttributes()
+    public void RenderReadOnlySetsReadOnlyAttributes()
     {
         var cut = RenderSwitch(configure: ps => ps.Add(p => p.ReadOnly, true));
 
@@ -101,7 +101,7 @@ public sealed class UiSwitchTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public async Task Render_InvalidField_SetsAriaInvalidTrue()
+    public async Task RenderInvalidFieldSetsAriaInvalidTrue()
     {
         var model = new FlagModel();
         var editContext = new EditContext(model);
@@ -118,7 +118,7 @@ public sealed class UiSwitchTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_WithoutEditContext_BindsAndReportsValid()
+    public void RenderWithoutEditContextBindsAndReportsValid()
     {
         bool? captured = null;
 
@@ -130,7 +130,7 @@ public sealed class UiSwitchTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_ChildContent_RendersLabelPart()
+    public void RenderChildContentRendersLabelPart()
     {
         var cut = RenderSwitch(configure: ps => ps.AddChildContent("Notifications"));
 
@@ -138,7 +138,7 @@ public sealed class UiSwitchTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_ClassAndUnmatchedAttributes_PassThroughOnLabel()
+    public void RenderClassAndUnmatchedAttributesPassThroughOnLabel()
     {
         var cut = RenderSwitch(configure: ps => ps
             .Add(p => p.Class, "switch-raw px-2")

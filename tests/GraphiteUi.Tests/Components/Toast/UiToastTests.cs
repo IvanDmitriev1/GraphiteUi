@@ -6,7 +6,7 @@ namespace GraphiteUi.Tests.Components;
 public sealed class UiToastTests : GraphiteUiTestContext
 {
     [Fact]
-    public void Render_Defaults_EmitsAlertBasedToast()
+    public void RenderDefaultsEmitsAlertBasedToast()
     {
         var cut = Render<UiToast>(ps => ps
             .Add(p => p.Id, 7)
@@ -23,7 +23,7 @@ public sealed class UiToastTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Click_Dismiss_InvokesOnDismiss()
+    public void ClickDismissInvokesOnDismiss()
     {
         var dismissed = 0;
 

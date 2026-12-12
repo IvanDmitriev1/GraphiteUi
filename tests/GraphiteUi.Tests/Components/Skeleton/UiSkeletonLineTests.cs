@@ -6,7 +6,7 @@ namespace GraphiteUi.Tests.Components;
 public sealed class UiSkeletonLineTests : GraphiteUiTestContext
 {
     [Fact]
-    public void Render_Defaults_EmitsHiddenRoot()
+    public void RenderDefaultsEmitsHiddenRoot()
     {
         var cut = Render<UiSkeletonLine>();
 
@@ -17,7 +17,7 @@ public sealed class UiSkeletonLineTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_ClassAndUnmatchedAttributes_PassThroughUnchanged()
+    public void RenderClassAndUnmatchedAttributesPassThroughUnchanged()
     {
         var cut = Render<UiSkeletonLine>(ps => ps
             .Add(p => p.Class, "line-raw h-6")

@@ -25,16 +25,16 @@ public sealed class UiSelectItemTests : GraphiteUiTestContext
             }));
 
     [Fact]
-    public void Render_OutsideSelect_Throws()
+    public void RenderOutsideSelectThrows()
     {
         var ex = Assert.Throws<InvalidOperationException>(
             () => Render<UiSelectItem<string>>(ps => ps.Add(p => p.Value, "a")));
 
-        Assert.Contains("must be placed inside", ex.Message);
+        Assert.Contains("must be placed inside", ex.Message, StringComparison.Ordinal);
     }
 
     [Fact]
-    public void Render_TemplateAndChildContent_TemplateWins()
+    public void RenderTemplateAndChildContentTemplateWins()
     {
         var cut = RenderItemInSelect(
             text: "Alpha",
@@ -45,7 +45,7 @@ public sealed class UiSelectItemTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_ChildContentWithoutTemplate_ChildContentWins()
+    public void RenderChildContentWithoutTemplateChildContentWins()
     {
         var cut = RenderItemInSelect(text: "Alpha", childContent: builder => builder.AddContent(0, "child"));
 
@@ -53,7 +53,7 @@ public sealed class UiSelectItemTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_NeitherTemplateNorChildContent_RendersDisplayText()
+    public void RenderNeitherTemplateNorChildContentRendersDisplayText()
     {
         var cut = RenderItemInSelect(text: "Alpha");
 
@@ -61,7 +61,7 @@ public sealed class UiSelectItemTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_WhitespaceText_FallsBackToValueToString()
+    public void RenderWhitespaceTextFallsBackToValueToString()
     {
         var cut = RenderItemInSelect(text: " ");
 

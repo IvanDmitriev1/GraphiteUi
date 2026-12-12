@@ -7,7 +7,7 @@ namespace GraphiteUi.Tests.Components;
 public sealed class UiBadgeTests : GraphiteUiTestContext
 {
     [Fact]
-    public void Render_Defaults_EmitsNormalizedDataAttributes()
+    public void RenderDefaultsEmitsNormalizedDataAttributes()
     {
         var cut = Render<UiBadge>(ps => ps.AddChildContent("Hi"));
 
@@ -28,7 +28,7 @@ public sealed class UiBadgeTests : GraphiteUiTestContext
     [InlineData(ThemeColor.Info, "info")]
     [InlineData(ThemeColor.Inherit, "primary")]
     [InlineData((ThemeColor)99, "primary")]
-    public void Render_Color_NormalizesAttribute(ThemeColor color, string expected)
+    public void RenderColorNormalizesAttribute(ThemeColor color, string expected)
     {
         var cut = Render<UiBadge>(ps => ps.Add(p => p.Color, color));
 
@@ -40,7 +40,7 @@ public sealed class UiBadgeTests : GraphiteUiTestContext
     [InlineData(Size.Medium, "medium")]
     [InlineData(Size.Large, "large")]
     [InlineData((Size)99, "small")]
-    public void Render_Size_NormalizesAttribute(Size size, string expected)
+    public void RenderSizeNormalizesAttribute(Size size, string expected)
     {
         var cut = Render<UiBadge>(ps => ps.Add(p => p.Size, size));
 
@@ -48,7 +48,7 @@ public sealed class UiBadgeTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_ClassAndUnmatchedAttributes_PassThroughUnchanged()
+    public void RenderClassAndUnmatchedAttributesPassThroughUnchanged()
     {
         var cut = Render<UiBadge>(ps => ps
             .Add(p => p.Class, "badge-raw px-2 px-4")

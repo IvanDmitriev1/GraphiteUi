@@ -6,7 +6,7 @@ namespace GraphiteUi.Tests.Components;
 public sealed class DialogHostTests : DialogTestContext
 {
     [Fact]
-    public async Task ShowAsync_WithHost_RendersDialogSurface()
+    public async Task ShowAsyncWithHostRendersDialogSurface()
     {
         var host = Render<DialogHost>();
 
@@ -18,12 +18,12 @@ public sealed class DialogHostTests : DialogTestContext
         Assert.Equal("dialog", dialog.GetAttribute("data-slot"));
         Assert.Equal("surface", dialog.GetAttribute("data-part"));
         Assert.Equal("1", dialog.Id);
-        Assert.Contains("z-index: 101", dialog.GetAttribute("style"));
+        Assert.Contains("z-index: 101", dialog.GetAttribute("style"), StringComparison.Ordinal);
         Assert.Equal("dlg-raw w-96", dialog.GetAttribute("class"));
     }
 
     [Fact]
-    public async Task ShowAsync_SecondDialog_GetsNextIdAndZIndex()
+    public async Task ShowAsyncSecondDialogGetsNextIdAndZIndex()
     {
         var host = Render<DialogHost>();
 
@@ -32,11 +32,11 @@ public sealed class DialogHostTests : DialogTestContext
 
         var second = host.FindAll("dialog[data-ui='dialog']")[1];
         Assert.Equal("2", second.Id);
-        Assert.Contains("z-index: 102", second.GetAttribute("style"));
+        Assert.Contains("z-index: 102", second.GetAttribute("style"), StringComparison.Ordinal);
     }
 
     [Fact]
-    public async Task ShowAsync_Parameters_ArePassedToDialogComponent()
+    public async Task ShowAsyncParametersArePassedToDialogComponent()
     {
         var host = Render<DialogHost>();
         var parameters = new Dictionary<string, object> { ["Message"] = "Hello dialog" };
@@ -51,7 +51,7 @@ public sealed class DialogHostTests : DialogTestContext
     [InlineData(false, false)]
     [InlineData(true, false)]
     [InlineData(false, true)]
-    public async Task ShowAsync_OpenModal_InvokesDialogInterop(bool dismissOnOverlayClick, bool closeOnEscape)
+    public async Task ShowAsyncOpenModalInvokesDialogInterop(bool dismissOnOverlayClick, bool closeOnEscape)
     {
         var host = Render<DialogHost>();
 
@@ -68,7 +68,7 @@ public sealed class DialogHostTests : DialogTestContext
     }
 
     [Fact]
-    public async Task DisposeHost_ClosesOpenDialogs()
+    public async Task DisposeHostClosesOpenDialogs()
     {
         var host = Render<DialogHost>();
         var pending = await ShowTypedAsync(host);

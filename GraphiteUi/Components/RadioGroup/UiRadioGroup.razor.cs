@@ -5,14 +5,14 @@ using Microsoft.AspNetCore.Components;
 namespace GraphiteUi.Components;
 
 public partial class UiRadioGroup<TValue> : UiInputBase<TValue>
-{ 
+{
     [Parameter] public RenderFragment? ChildContent { get; set; }
     [Parameter] public string? Name { get; set; }
 
     private string FormFieldName
     {
         get => !string.IsNullOrWhiteSpace(NameAttributeValue)
-            ? NameAttributeValue!
+            ? NameAttributeValue
             : string.IsNullOrWhiteSpace(Name)
                 ? field
                 : Name;
@@ -39,7 +39,7 @@ public partial class UiRadioGroup<TValue> : UiInputBase<TValue>
     {
         if (BindConverter.TryConvertTo<TValue>(value, CultureInfo.CurrentCulture, out TValue? parsedValue))
         {
-            result = parsedValue!;
+            result = parsedValue;
             validationErrorMessage = null;
             return true;
         }

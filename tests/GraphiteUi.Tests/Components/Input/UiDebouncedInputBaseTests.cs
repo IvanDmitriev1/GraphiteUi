@@ -20,14 +20,14 @@ public sealed class UiDebouncedInputBaseTests : GraphiteUiTestContext
         {
             ps.Add(p => p.Value, _model.Choice)
                 .Add(p => p.ValueExpression, () => _model.Choice!)
-                .Add(p => p.ValueChanged, (string v) => _committed.Enqueue(v))
+                .Add(p => p.ValueChanged, v => _committed.Enqueue(v))
                 .Add(p => p.DebounceDelay, debounceDelay);
             configure?.Invoke(ps);
         });
     }
 
     [Fact]
-    public void Input_ZeroDelay_CommitsImmediately()
+    public void InputZeroDelayCommitsImmediately()
     {
         var cut = RenderTextbox(0);
 
@@ -37,7 +37,7 @@ public sealed class UiDebouncedInputBaseTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Input_NegativeDelay_CommitsImmediately()
+    public void InputNegativeDelayCommitsImmediately()
     {
         var cut = RenderTextbox(-1);
 
@@ -47,7 +47,7 @@ public sealed class UiDebouncedInputBaseTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public async Task Input_PositiveDelay_DoesNotCommitUntilDelayElapses()
+    public async Task InputPositiveDelayDoesNotCommitUntilDelayElapses()
     {
         var cut = RenderTextbox(PendingDelay);
 
@@ -59,7 +59,7 @@ public sealed class UiDebouncedInputBaseTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public async Task Input_RapidInputs_CommitsOnlyLatestValue()
+    public async Task InputRapidInputsCommitsOnlyLatestValue()
     {
         var cut = RenderTextbox(PendingDelay);
         var input = cut.Find("input");
@@ -72,7 +72,7 @@ public sealed class UiDebouncedInputBaseTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public async Task Dispose_WhilePending_DoesNotCommit()
+    public async Task DisposeWhilePendingDoesNotCommit()
     {
         var cut = RenderTextbox(PendingDelay);
 
@@ -84,7 +84,7 @@ public sealed class UiDebouncedInputBaseTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public async Task Input_DisabledBetweenInputAndCommit_DoesNotCommit()
+    public async Task InputDisabledBetweenInputAndCommitDoesNotCommit()
     {
         var cut = RenderTextbox(PendingDelay);
 

@@ -6,7 +6,7 @@ namespace GraphiteUi.Tests.Components;
 public sealed class UiMenuTests : GraphiteUiTestContext
 {
     [Fact]
-    public void Render_Defaults_EmitsPopupRootWithMenuMarker()
+    public void RenderDefaultsEmitsPopupRootWithMenuMarker()
     {
         var cut = Render<UiMenu>(ps => ps
             .Add(p => p.TriggerContent, "Menu")
@@ -27,7 +27,7 @@ public sealed class UiMenuTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_Disabled_PropagatesToPopup()
+    public void RenderDisabledPropagatesToPopup()
     {
         var cut = Render<UiMenu>(ps => ps.Add(p => p.Disabled, true));
 
@@ -38,7 +38,7 @@ public sealed class UiMenuTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_BehaviorFlags_PropagateToPopup()
+    public void RenderBehaviorFlagsPropagateToPopup()
     {
         var cut = Render<UiMenu>(ps => ps
             .Add(p => p.CloseOnOutsideClick, false)
@@ -52,7 +52,7 @@ public sealed class UiMenuTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_TriggerAs_ChangesTriggerTag()
+    public void RenderTriggerAsChangesTriggerTag()
     {
         var cut = Render<UiMenu>(ps => ps.Add(p => p.TriggerAs, "div"));
 
@@ -62,7 +62,7 @@ public sealed class UiMenuTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_SlotClasses_PassThroughUnchanged()
+    public void RenderSlotClassesPassThroughUnchanged()
     {
         var cut = Render<UiMenu>(ps => ps
             .Add(p => p.TriggerClass, "menu-trigger-raw h-8")
@@ -75,7 +75,7 @@ public sealed class UiMenuTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_ClassAndUnmatchedAttributes_PassThroughUnchanged()
+    public void RenderClassAndUnmatchedAttributesPassThroughUnchanged()
     {
         var cut = Render<UiMenu>(ps => ps
             .Add(p => p.Class, "menu-raw px-2 px-4")
@@ -87,12 +87,12 @@ public sealed class UiMenuTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_SlotAttributeDictionaries_ReachParts()
+    public void RenderSlotAttributeDictionariesReachParts()
     {
         var cut = Render<UiMenu>(ps => ps
-            .Add(p => p.TriggerAttributes, (IReadOnlyDictionary<string, object>)new Dictionary<string, object> { ["data-t"] = "1" })
-            .Add(p => p.ContentAttributes, (IReadOnlyDictionary<string, object>)new Dictionary<string, object> { ["data-c"] = "1" })
-            .Add(p => p.BackdropAttributes, (IReadOnlyDictionary<string, object>)new Dictionary<string, object> { ["data-b"] = "1" }));
+            .Add(p => p.TriggerAttributes, new Dictionary<string, object> { ["data-t"] = "1" })
+            .Add(p => p.ContentAttributes, new Dictionary<string, object> { ["data-c"] = "1" })
+            .Add(p => p.BackdropAttributes, new Dictionary<string, object> { ["data-b"] = "1" }));
 
         Assert.Equal("1", cut.Find("[data-part='trigger']").GetAttribute("data-t"));
         Assert.Equal("1", cut.Find("[data-part='content']").GetAttribute("data-c"));

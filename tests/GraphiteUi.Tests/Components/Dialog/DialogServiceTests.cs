@@ -6,25 +6,25 @@ namespace GraphiteUi.Tests.Components;
 public sealed class DialogServiceTests : DialogTestContext
 {
     [Fact]
-    public void ShowAsync_TypedWithoutHost_ThrowsInvalidOperation()
+    public void ShowAsyncTypedWithoutHostThrowsInvalidOperation()
     {
         var ex = Assert.Throws<InvalidOperationException>(
             () => { _ = DialogService.ShowAsync<TestDialog, string>(DialogOptions.Default, null, Xunit.TestContext.Current.CancellationToken); });
 
-        Assert.Contains("DialogHost", ex.Message);
+        Assert.Contains("DialogHost", ex.Message, StringComparison.Ordinal);
     }
 
     [Fact]
-    public void ShowAsync_UntypedWithoutHost_ThrowsInvalidOperation()
+    public void ShowAsyncUntypedWithoutHostThrowsInvalidOperation()
     {
         var ex = Assert.Throws<InvalidOperationException>(
             () => { _ = DialogService.ShowAsync<TestPlainDialog>(DialogOptions.Default, null, Xunit.TestContext.Current.CancellationToken); });
 
-        Assert.Contains("DialogHost", ex.Message);
+        Assert.Contains("DialogHost", ex.Message, StringComparison.Ordinal);
     }
 
     [Fact]
-    public async Task ShowAsync_SetResult_CompletesWithValueAndRemovesDialog()
+    public async Task ShowAsyncSetResultCompletesWithValueAndRemovesDialog()
     {
         var host = Render<DialogHost>();
         var pending = await ShowTypedAsync(host);
@@ -38,7 +38,7 @@ public sealed class DialogServiceTests : DialogTestContext
     }
 
     [Fact]
-    public async Task ShowAsync_Close_CompletesAsCanceled()
+    public async Task ShowAsyncCloseCompletesAsCanceled()
     {
         var host = Render<DialogHost>();
         var pending = await ShowTypedAsync(host);
@@ -52,7 +52,7 @@ public sealed class DialogServiceTests : DialogTestContext
     }
 
     [Fact]
-    public async Task ShowAsync_UntypedClose_CompletesAndRemovesDialog()
+    public async Task ShowAsyncUntypedCloseCompletesAndRemovesDialog()
     {
         var host = Render<DialogHost>();
         var pending = await ShowPlainAsync(host);
@@ -64,7 +64,7 @@ public sealed class DialogServiceTests : DialogTestContext
     }
 
     [Fact]
-    public async Task ShowAsync_CancellationRequested_ReturnsCanceledResult()
+    public async Task ShowAsyncCancellationRequestedReturnsCanceledResult()
     {
         var host = Render<DialogHost>();
         using var cts = new CancellationTokenSource();
@@ -78,7 +78,7 @@ public sealed class DialogServiceTests : DialogTestContext
     }
 
     [Fact]
-    public void DialogOptions_Defaults_AreCloseOnEscapeAndOverlayDismiss()
+    public void DialogOptionsDefaultsAreCloseOnEscapeAndOverlayDismiss()
     {
         var options = new DialogOptions();
 
@@ -88,10 +88,10 @@ public sealed class DialogServiceTests : DialogTestContext
     }
 
     [Fact]
-    public void DialogResult_FromValueAndCanceled_ReportState()
+    public void DialogResultFromValueAndCanceledReportState()
     {
-        var completed = DialogResult<string>.FromValue("x");
-        var canceled = DialogResult<string>.Canceled;
+        var completed = new DialogResult<string>("x", false);
+        var canceled = new DialogResult<string>(default, true);
 
         Assert.False(completed.IsCancelled);
         Assert.Equal("x", completed.Value);

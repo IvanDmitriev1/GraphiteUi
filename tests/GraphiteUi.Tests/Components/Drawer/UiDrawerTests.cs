@@ -7,7 +7,7 @@ namespace GraphiteUi.Tests.Components;
 public sealed class UiDrawerTests : GraphiteUiTestContext
 {
     [Fact]
-    public void Render_Defaults_EmitsHostOverlayAndPanel()
+    public void RenderDefaultsEmitsHostOverlayAndPanel()
     {
         var cut = Render<UiDrawer>(ps => ps.AddChildContent("Body"));
 
@@ -37,7 +37,7 @@ public sealed class UiDrawerTests : GraphiteUiTestContext
     [InlineData(Align.End, "end")]
     [InlineData(Align.Center, "start")]
     [InlineData((Align)99, "start")]
-    public void Render_Side_NormalizesAttribute(Align side, string expected)
+    public void RenderSideNormalizesAttribute(Align side, string expected)
     {
         var cut = Render<UiDrawer>(ps => ps.Add(p => p.Side, side));
 
@@ -45,7 +45,7 @@ public sealed class UiDrawerTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_CloseOnEscapeFalse_SetsDataAttribute()
+    public void RenderCloseOnEscapeFalseSetsDataAttribute()
     {
         var cut = Render<UiDrawer>(ps => ps.Add(p => p.CloseOnEscape, false));
 
@@ -53,7 +53,7 @@ public sealed class UiDrawerTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_ShowBackdropFalse_OmitsBackdrop()
+    public void RenderShowBackdropFalseOmitsBackdrop()
     {
         var cut = Render<UiDrawer>(ps => ps.Add(p => p.ShowBackdrop, false));
 
@@ -61,7 +61,7 @@ public sealed class UiDrawerTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_Disabled_DisablesToggle()
+    public void RenderDisabledDisablesToggle()
     {
         var cut = Render<UiDrawer>(ps => ps.Add(p => p.Disabled, true));
 
@@ -69,7 +69,7 @@ public sealed class UiDrawerTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_TriggerContent_RendersLabelLinkedToToggle()
+    public void RenderTriggerContentRendersLabelLinkedToToggle()
     {
         var cut = Render<UiDrawer>(ps => ps.Add(p => p.TriggerContent, "Open"));
 
@@ -82,7 +82,7 @@ public sealed class UiDrawerTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_Title_RendersHeader()
+    public void RenderTitleRendersHeader()
     {
         var cut = Render<UiDrawer>(ps => ps.Add(p => p.Title, "T"));
 
@@ -90,7 +90,7 @@ public sealed class UiDrawerTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_WhitespaceTitle_OmitsHeader()
+    public void RenderWhitespaceTitleOmitsHeader()
     {
         var cut = Render<UiDrawer>(ps => ps.Add(p => p.Title, " "));
 
@@ -98,7 +98,7 @@ public sealed class UiDrawerTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_TwoInstances_UseDistinctToggleIds()
+    public void RenderTwoInstancesUseDistinctToggleIds()
     {
         var first = Render<UiDrawer>();
         var second = Render<UiDrawer>();
@@ -109,7 +109,7 @@ public sealed class UiDrawerTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_ClassAndUnmatchedAttributes_PassThroughToOverlay()
+    public void RenderClassAndUnmatchedAttributesPassThroughToOverlay()
     {
         var cut = Render<UiDrawer>(ps => ps
             .Add(p => p.Class, "drawer-raw px-2")

@@ -15,10 +15,10 @@ Use the second command while only prerelease versions are published.
 
 ## Setup
 
-1. Register services (note the `GraphiteUI` casing):
+1. Register services:
 
    ```csharp
-   using GraphiteUI.Extensions;
+   using GraphiteUi.Extensions;
 
    builder.Services.AddGraphiteUi();
    ```

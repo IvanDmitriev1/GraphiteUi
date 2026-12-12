@@ -6,7 +6,7 @@ namespace GraphiteUi.Tests.Components;
 public sealed class UiPopupTests : GraphiteUiTestContext
 {
     [Fact]
-    public void Render_Defaults_EmitsClosedStructure()
+    public void RenderDefaultsEmitsClosedStructure()
     {
         var cut = Render<UiPopup>(ps => ps
             .Add(p => p.TriggerContent, "Open")
@@ -47,7 +47,7 @@ public sealed class UiPopupTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_Disabled_DisablesRootAndButtonTrigger()
+    public void RenderDisabledDisablesRootAndButtonTrigger()
     {
         var cut = Render<UiPopup>(ps => ps.Add(p => p.Disabled, true));
 
@@ -58,7 +58,7 @@ public sealed class UiPopupTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_DisabledWithNonButtonTrigger_OmitsNativeDisabledAndType()
+    public void RenderDisabledWithNonButtonTriggerOmitsNativeDisabledAndType()
     {
         var cut = Render<UiPopup>(ps => ps
             .Add(p => p.Disabled, true)
@@ -72,7 +72,7 @@ public sealed class UiPopupTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_TriggerAsButtonCaseInsensitive_StillButtonTrigger()
+    public void RenderTriggerAsButtonCaseInsensitiveStillButtonTrigger()
     {
         var cut = Render<UiPopup>(ps => ps.Add(p => p.TriggerAs, "BUTTON"));
 
@@ -80,7 +80,7 @@ public sealed class UiPopupTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_BehaviorFlags_NormalizeToTrueFalse()
+    public void RenderBehaviorFlagsNormalizeToTrueFalse()
     {
         var cut = Render<UiPopup>(ps => ps
             .Add(p => p.CloseOnOutsideClick, false)
@@ -94,7 +94,7 @@ public sealed class UiPopupTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_TriggerMode_PassesThrough()
+    public void RenderTriggerModePassesThrough()
     {
         var cut = Render<UiPopup>(ps => ps.Add(p => p.TriggerMode, "none"));
 
@@ -102,7 +102,7 @@ public sealed class UiPopupTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_SlotClasses_PassThroughUnchanged()
+    public void RenderSlotClassesPassThroughUnchanged()
     {
         var cut = Render<UiPopup>(ps => ps
             .Add(p => p.TriggerClass, "trigger-raw h-8")
@@ -115,7 +115,7 @@ public sealed class UiPopupTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_ClassAndUnmatchedAttributes_PassThroughUnchanged()
+    public void RenderClassAndUnmatchedAttributesPassThroughUnchanged()
     {
         var cut = Render<UiPopup>(ps => ps
             .Add(p => p.Class, "popup-raw px-2 px-4")
@@ -127,12 +127,12 @@ public sealed class UiPopupTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_SlotAttributeDictionaries_ReachParts()
+    public void RenderSlotAttributeDictionariesReachParts()
     {
         var cut = Render<UiPopup>(ps => ps
-            .Add(p => p.TriggerAttributes, (IReadOnlyDictionary<string, object>)new Dictionary<string, object> { ["data-t"] = "1" })
-            .Add(p => p.ContentAttributes, (IReadOnlyDictionary<string, object>)new Dictionary<string, object> { ["data-c"] = "1" })
-            .Add(p => p.BackdropAttributes, (IReadOnlyDictionary<string, object>)new Dictionary<string, object> { ["data-b"] = "1" }));
+            .Add(p => p.TriggerAttributes, new Dictionary<string, object> { ["data-t"] = "1" })
+            .Add(p => p.ContentAttributes, new Dictionary<string, object> { ["data-c"] = "1" })
+            .Add(p => p.BackdropAttributes, new Dictionary<string, object> { ["data-b"] = "1" }));
 
         Assert.Equal("1", cut.Find("[data-part='trigger']").GetAttribute("data-t"));
         Assert.Equal("1", cut.Find("[data-part='content']").GetAttribute("data-c"));

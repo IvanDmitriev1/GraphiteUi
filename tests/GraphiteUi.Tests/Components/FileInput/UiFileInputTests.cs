@@ -30,7 +30,7 @@ public sealed class UiFileInputTests : GraphiteUiTestContext
         cut.FindComponent<InputFile>().UploadFiles(Files(count));
 
     [Fact]
-    public void Render_Defaults_EmitsRootAndInput()
+    public void RenderDefaultsEmitsRootAndInput()
     {
         var cut = RenderFileInput();
 
@@ -44,7 +44,7 @@ public sealed class UiFileInputTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_Label_RendersLabel()
+    public void RenderLabelRendersLabel()
     {
         var cut = RenderFileInput(ps => ps.Add(p => p.Label, "Upload"));
 
@@ -52,7 +52,7 @@ public sealed class UiFileInputTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_Multiple_SetsMultipleAttribute()
+    public void RenderMultipleSetsMultipleAttribute()
     {
         var cut = RenderFileInput(ps => ps.Add(p => p.Multiple, true));
 
@@ -60,7 +60,7 @@ public sealed class UiFileInputTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_Disabled_DisablesInput()
+    public void RenderDisabledDisablesInput()
     {
         var cut = RenderFileInput(ps => ps.Add(p => p.Disabled, true));
 
@@ -68,14 +68,14 @@ public sealed class UiFileInputTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Upload_SingleFile_InvokesFilesChangedAndShowsInfo()
+    public void UploadSingleFileInvokesFilesChangedAndShowsInfo()
     {
         IReadOnlyList<IBrowserFile>? changed = null;
         IReadOnlyList<IBrowserFile>? valueChanged = null;
 
         var cut = RenderFileInput(ps => ps
-            .Add(p => p.FilesChanged, (IReadOnlyList<IBrowserFile> files) => changed = files)
-            .Add(p => p.ValueChanged, (IReadOnlyList<IBrowserFile> files) => valueChanged = files));
+            .Add(p => p.FilesChanged, files => changed = files)
+            .Add(p => p.ValueChanged, files => valueChanged = files));
         Upload(cut, 1);
 
         Assert.Single(changed!);
@@ -85,12 +85,12 @@ public sealed class UiFileInputTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Upload_TooManyFilesWhenSingle_ShowsLimitErrorAndSkipsCallback()
+    public void UploadTooManyFilesWhenSingleShowsLimitErrorAndSkipsCallback()
     {
         var calls = 0;
 
         var cut = RenderFileInput(ps => ps
-            .Add(p => p.FilesChanged, (IReadOnlyList<IBrowserFile> _) => calls++));
+            .Add(p => p.FilesChanged, _ => calls++));
         Upload(cut, 2);
 
         var error = cut.Find("[data-part='error'][role='alert']");
@@ -102,14 +102,14 @@ public sealed class UiFileInputTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Upload_MultipleAtLimit_Accepts()
+    public void UploadMultipleAtLimitAccepts()
     {
         var calls = 0;
 
         var cut = RenderFileInput(ps => ps
             .Add(p => p.Multiple, true)
             .Add(p => p.MaxFiles, 2)
-            .Add(p => p.FilesChanged, (IReadOnlyList<IBrowserFile> _) => calls++));
+            .Add(p => p.FilesChanged, _ => calls++));
         Upload(cut, 2);
 
         Assert.Equal(1, calls);
@@ -118,7 +118,7 @@ public sealed class UiFileInputTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Upload_MultipleAboveLimit_ShowsLimitError()
+    public void UploadMultipleAboveLimitShowsLimitError()
     {
         var cut = RenderFileInput(ps => ps
             .Add(p => p.Multiple, true)
@@ -129,7 +129,7 @@ public sealed class UiFileInputTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Upload_ZeroMaxFiles_ClampsLimitToOne()
+    public void UploadZeroMaxFilesClampsLimitToOne()
     {
         var cut = RenderFileInput(ps => ps
             .Add(p => p.Multiple, true)
@@ -140,7 +140,7 @@ public sealed class UiFileInputTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Upload_AfterError_ValidUploadClearsError()
+    public void UploadAfterErrorValidUploadClearsError()
     {
         var cut = RenderFileInput();
         Upload(cut, 2);
@@ -153,7 +153,7 @@ public sealed class UiFileInputTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public async Task Render_InvalidField_SetsAriaInvalid()
+    public async Task RenderInvalidFieldSetsAriaInvalid()
     {
         var model = new FileModel();
         var editContext = new EditContext(model);
@@ -169,19 +169,19 @@ public sealed class UiFileInputTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_WithoutEditContext_BindsAndReportsValid()
+    public void RenderWithoutEditContextBindsAndReportsValid()
     {
         IReadOnlyList<IBrowserFile>? captured = null;
 
         var cut = RenderFileInput(ps => ps
-            .Add(p => p.ValueChanged, (IReadOnlyList<IBrowserFile> files) => captured = files));
+            .Add(p => p.ValueChanged, files => captured = files));
         Upload(cut, 1);
 
         Assert.Single(captured!);
     }
 
     [Fact]
-    public void Render_ClassAndUnmatchedAttributes_PassThroughUnchanged()
+    public void RenderClassAndUnmatchedAttributesPassThroughUnchanged()
     {
         var cut = RenderFileInput(ps => ps
             .Add(p => p.Class, "file-raw px-2")

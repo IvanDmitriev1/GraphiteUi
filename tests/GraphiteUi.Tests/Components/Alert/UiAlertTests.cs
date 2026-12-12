@@ -7,7 +7,7 @@ namespace GraphiteUi.Tests.Components;
 public sealed class UiAlertTests : GraphiteUiTestContext
 {
     [Fact]
-    public void Render_Defaults_EmitsRootIdentity()
+    public void RenderDefaultsEmitsRootIdentity()
     {
         var cut = Render<UiAlert>();
 
@@ -32,7 +32,7 @@ public sealed class UiAlertTests : GraphiteUiTestContext
     [InlineData(ThemeColor.Danger, "danger", "alert")]
     [InlineData(ThemeColor.Inherit, "primary", "status")]
     [InlineData((ThemeColor)99, "primary", "status")]
-    public void Render_Color_NormalizesAttributeAndRole(ThemeColor color, string expectedColor, string expectedRole)
+    public void RenderColorNormalizesAttributeAndRole(ThemeColor color, string expectedColor, string expectedRole)
     {
         var cut = Render<UiAlert>(ps => ps.Add(p => p.Color, color));
 
@@ -42,7 +42,7 @@ public sealed class UiAlertTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_TitleAndBody_RenderParts()
+    public void RenderTitleAndBodyRenderParts()
     {
         var cut = Render<UiAlert>(ps => ps
             .Add(p => p.Title, "T")
@@ -55,7 +55,7 @@ public sealed class UiAlertTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_WhitespaceTitle_OmitsTitlePart()
+    public void RenderWhitespaceTitleOmitsTitlePart()
     {
         var cut = Render<UiAlert>(ps => ps.Add(p => p.Title, "   "));
 
@@ -63,7 +63,7 @@ public sealed class UiAlertTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_Dismissible_RendersAccessibleDismissButton()
+    public void RenderDismissibleRendersAccessibleDismissButton()
     {
         var cut = Render<UiAlert>(ps => ps.Add(p => p.Dismissible, true));
 
@@ -76,7 +76,7 @@ public sealed class UiAlertTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_DismissibleWithHiddenButton_HidesDismissButton()
+    public void RenderDismissibleWithHiddenButtonHidesDismissButton()
     {
         var cut = Render<UiAlert>(ps => ps
             .Add(p => p.Dismissible, true)
@@ -89,13 +89,13 @@ public sealed class UiAlertTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Click_Dismiss_InvokesVisibleChangedFalseAndOnDismiss()
+    public void ClickDismissInvokesVisibleChangedFalseAndOnDismiss()
     {
         var visibleChanges = new List<bool>();
         int dismissals = 0;
         var cut = Render<UiAlert>(ps => ps
             .Add(p => p.Dismissible, true)
-            .Add(p => p.VisibleChanged, (bool visible) => visibleChanges.Add(visible))
+            .Add(p => p.VisibleChanged, visible => visibleChanges.Add(visible))
             .Add(p => p.OnDismiss, () => dismissals++));
 
         cut.Find("[data-part='dismiss']").Click();
@@ -105,7 +105,7 @@ public sealed class UiAlertTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_NotVisible_RendersNothing()
+    public void RenderNotVisibleRendersNothing()
     {
         var cut = Render<UiAlert>(ps => ps.Add(p => p.Visible, false));
 
@@ -113,7 +113,7 @@ public sealed class UiAlertTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_AsOverride_UsesRequestedTag()
+    public void RenderAsOverrideUsesRequestedTag()
     {
         var cut = Render<UiAlert>(ps => ps.Add(p => p.As, "div"));
 
@@ -121,7 +121,7 @@ public sealed class UiAlertTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_ClassAndUnmatchedAttributes_PassThroughUnchanged()
+    public void RenderClassAndUnmatchedAttributesPassThroughUnchanged()
     {
         var cut = Render<UiAlert>(ps => ps
             .Add(p => p.Class, "alert-raw px-2 px-4")

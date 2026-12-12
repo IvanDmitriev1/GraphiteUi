@@ -1,14 +1,13 @@
-using GraphiteUi.Extensions;
-using Microsoft.AspNetCore.Components;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
+using GraphiteUi.Extensions;
+using Microsoft.AspNetCore.Components;
 
 namespace GraphiteUi.Components;
 
 public partial class UiSelect<TValue> : UiInputFieldBase<TValue>
 {
     private IReadOnlyDictionary<string, object>? RootAttributes { get; set; }
-    private string _selectedText = string.Empty;
     private string? _lastValueAsString;
 
     [Parameter] public RenderFragment? ChildContent { get; set; }
@@ -18,7 +17,7 @@ public partial class UiSelect<TValue> : UiInputFieldBase<TValue>
     private bool HasSelectedItem => CurrentValue is not null;
     private string HiddenValue => HasSelectedItem ? CurrentValueAsString ?? string.Empty : string.Empty;
     private bool CanClear => !Disabled && !ReadOnly && HasSelectedItem;
-    private string SelectedText => _selectedText;
+    private string SelectedText { get; set; } = string.Empty;
 
     private IReadOnlyDictionary<string, object> TriggerAttributes =>
         new Dictionary<string, object>
@@ -42,11 +41,11 @@ public partial class UiSelect<TValue> : UiInputFieldBase<TValue>
 
         if (string.IsNullOrEmpty(CurrentValueAsString))
         {
-            _selectedText = string.Empty;
+            SelectedText = string.Empty;
             return;
         }
 
-        _selectedText = CurrentValueAsString;
+        SelectedText = CurrentValueAsString;
     }
 
     internal void RegisterItem(TValue value, string displayText)
@@ -56,12 +55,12 @@ public partial class UiSelect<TValue> : UiInputFieldBase<TValue>
             return;
         }
 
-        _selectedText = displayText;
+        SelectedText = displayText;
     }
 
-    internal void UnregisterItem(TValue value)
+    internal static void UnregisterItem()
     {
-        
+
     }
 
     internal bool IsSelected(TValue value)
@@ -76,7 +75,7 @@ public partial class UiSelect<TValue> : UiInputFieldBase<TValue>
 
     internal void Select(TValue value, string displayText)
     {
-        _selectedText = displayText;
+        SelectedText = displayText;
         CurrentValue = value;
         _lastValueAsString = CurrentValueAsString;
     }
@@ -85,8 +84,8 @@ public partial class UiSelect<TValue> : UiInputFieldBase<TValue>
     {
         if (!CanClear)
             return;
-        _selectedText = string.Empty;
-        CurrentValue = default!;
+        SelectedText = string.Empty;
+        CurrentValue = default;
         _lastValueAsString = CurrentValueAsString;
     }
 
@@ -96,7 +95,7 @@ public partial class UiSelect<TValue> : UiInputFieldBase<TValue>
     {
         if (BindConverter.TryConvertTo<TValue>(value, CultureInfo.CurrentCulture, out TValue? parsedValue))
         {
-            result = parsedValue!;
+            result = parsedValue;
             validationErrorMessage = null;
             return true;
         }

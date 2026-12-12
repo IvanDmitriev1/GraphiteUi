@@ -6,7 +6,7 @@ namespace GraphiteUi.Tests.Components;
 public sealed class UiBreadcrumbItemTests : GraphiteUiTestContext
 {
     [Fact]
-    public void Render_LinkItem_RendersAnchorWithSeparator()
+    public void RenderLinkItemRendersAnchorWithSeparator()
     {
         var cut = Render<UiBreadcrumbItem>(ps => ps
             .Add(p => p.Href, "/home")
@@ -30,7 +30,7 @@ public sealed class UiBreadcrumbItemTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_CurrentItem_RendersCurrentSpanWithoutSeparator()
+    public void RenderCurrentItemRendersCurrentSpanWithoutSeparator()
     {
         var cut = Render<UiBreadcrumbItem>(ps => ps
             .Add(p => p.Current, true)
@@ -44,7 +44,7 @@ public sealed class UiBreadcrumbItemTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_NonCurrentWithoutHref_RendersSpanWithoutAriaCurrent()
+    public void RenderNonCurrentWithoutHrefRendersSpanWithoutAriaCurrent()
     {
         var cut = Render<UiBreadcrumbItem>(ps => ps.AddChildContent("Plain"));
 
@@ -53,7 +53,7 @@ public sealed class UiBreadcrumbItemTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_WhitespaceHref_RendersSpan()
+    public void RenderWhitespaceHrefRendersSpan()
     {
         var cut = Render<UiBreadcrumbItem>(ps => ps.Add(p => p.Href, " "));
 

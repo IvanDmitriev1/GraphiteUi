@@ -6,7 +6,7 @@ namespace GraphiteUi.Tests.Components;
 public sealed class UiSkeletonTests : GraphiteUiTestContext
 {
     [Fact]
-    public void Render_NotLoading_ShowsChildContentWithoutMimic()
+    public void RenderNotLoadingShowsChildContentWithoutMimic()
     {
         var cut = Render<UiSkeleton>(ps => ps
             .Add(p => p.IsLoading, false)
@@ -23,7 +23,7 @@ public sealed class UiSkeletonTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_LoadingWithoutSkeletonContent_UsesAutoMimic()
+    public void RenderLoadingWithoutSkeletonContentUsesAutoMimic()
     {
         var cut = Render<UiSkeleton>(ps => ps
             .Add(p => p.IsLoading, true)
@@ -38,7 +38,7 @@ public sealed class UiSkeletonTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_LoadingWithSkeletonContent_ReplacesChildContent()
+    public void RenderLoadingWithSkeletonContentReplacesChildContent()
     {
         var cut = Render<UiSkeleton>(ps => ps
             .Add(p => p.IsLoading, true)
@@ -51,7 +51,7 @@ public sealed class UiSkeletonTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_ClassAndUnmatchedAttributes_PassThroughUnchanged()
+    public void RenderClassAndUnmatchedAttributesPassThroughUnchanged()
     {
         var cut = Render<UiSkeleton>(ps => ps
             .Add(p => p.IsLoading, true)

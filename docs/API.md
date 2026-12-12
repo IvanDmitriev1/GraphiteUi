@@ -4,7 +4,7 @@ Package `GraphiteUi`, `net11.0`, Blazor Razor Class Library. Requires Tailwind C
 
 - Render modes: static SSR, Interactive Server, Interactive WebAssembly. Most components render usable markup under static SSR; JS enhances after load.
 - Supported hosts: Blazor Web App. JS enhancement loads through the Blazor Web App initializer `GraphiteUi.lib.module.js` (`beforeWebStart` / `afterWebStarted`, re-run on `enhancedload`). Standalone WebAssembly and `blazor.server.js` hosts get no JS enhancement. No `<script>` tag needed.
-- Namespaces: components and services in `GraphiteUi.Components`, enums in `GraphiteUi.Common`, `UiComponentBase` in `GraphiteUi.Components.Bases`. `AddGraphiteUi` is in `GraphiteUI.Extensions` (capital `UI`).
+- Namespaces: components and services in `GraphiteUi.Components`, enums in `GraphiteUi.Common`, `UiComponentBase` in `GraphiteUi.Components.Bases`. `AddGraphiteUi` is in `GraphiteUi.Extensions`.
 - Known gaps at end. Read before relying on a parameter.
 
 ---
@@ -16,7 +16,7 @@ dotnet add package GraphiteUi --prerelease
 ```
 
 ```csharp
-using GraphiteUI.Extensions;   // capital "UI"; GraphiteUi.Extensions (lowercase) is a different namespace of library helpers
+using GraphiteUi.Extensions;
 
 builder.Services.AddGraphiteUi();
 ```
@@ -360,7 +360,7 @@ Keys (on the input): `ArrowDown` / `ArrowUp` open the list and move the active i
 ```
 
 ### `UiSelectItem<TValue>`
-Base: `ComponentBase`, `IDisposable` (no `Class` / `As` / `AdditionalAttributes`) · Root: `<button role="option">` · Interactive: as `UiSelect<TValue>`
+Base: `ComponentBase`, `IDisposable` (sealed; no `Class` / `As` / `AdditionalAttributes`) · Root: `<button role="option">` · Interactive: as `UiSelect<TValue>`
 
 | Parameter | Type | Default | Notes |
 |---|---|---|---|
@@ -460,7 +460,7 @@ Base: `UiComponentBase` · Root: `<span tabindex="0">` · Interactive: CSS shows
 Bubble wraps text within 14rem, limited by viewport. Keys: none; bubble cannot be dismissed with `Escape`.
 
 ### `DialogHost`
-Base: `UiComponentBase` · Root: none; ignores `As`, `Class` and `AdditionalAttributes` · Interactive: needs an interactive render mode
+Base: `UiComponentBase` (sealed) · Root: none; ignores `As`, `Class` and `AdditionalAttributes` · Interactive: needs an interactive render mode
 
 No own parameters. Place once in layout. Exposes same two `ShowAsync` methods as `IDialogService`.
 
@@ -490,11 +490,11 @@ public interface IDialogService
 | Type | Members |
 |---|---|
 | `DialogOptions` | `CloseOnEscape` = `true`, `DismissOnOverlayClick` = `true`, `Classes` = `""` (extra classes on the `<dialog>`), `static Default`. Never mutate `DialogOptions.Default`: `Classes` is settable on the shared instance. |
-| `DialogResult<TResult>` | `IsCancelled` (`[MemberNotNullWhen(false, nameof(Value))]`), `Value`, `static FromValue(TResult)`, `static Canceled` |
+| `DialogResult<TResult>` | `readonly record struct (TResult? Value, bool IsCancelled)`; value equality. `IsCancelled` has `[MemberNotNullWhen(false, nameof(Value))]`. Completed: `new DialogResult<TResult>(value, false)`. Cancelled: `new DialogResult<TResult>(default, true)`. |
 | `BaseDialog` | `protected IJSRuntime JsRuntime`, `[CascadingParameter] protected IDialogInstance DialogInstance`, `protected void Close()` |
 | `BaseDialog<TResult>` | adds `protected IDialogInstance<TResult> DialogInstance`, `protected void SetResult(TResult)` |
 
-Rendered as native `<dialog>` opened with `showModal()`; body scroll locked while open. Escape, overlay click and native close all yield `DialogResult<T>.Canceled`. Dialog parameters are ordinary `[Parameter]` properties supplied through `parameters` dictionary.
+Rendered as native `<dialog>` opened with `showModal()`; body scroll locked while open. Escape, overlay click and native close all yield cancelled `DialogResult<T>` (`IsCancelled` = `true`). Dialog parameters are ordinary `[Parameter]` properties supplied through `parameters` dictionary.
 
 Define dialog, show it, read result:
 
@@ -622,6 +622,4 @@ Parameters that compile but do nothing; behaviors that surprise consumers. Do no
 | No `Class` / `As` / `AdditionalAttributes` parameters | `UiBreadcrumbItem`, `UiRadio<TValue>`, `UiSelectItem<TValue>`. An attribute on them fails at runtime, not at compile time. |
 | `UiSelectItem.Dispose()` | `UiSelect.UnregisterItem` has an empty body, so `UiSelectItem.Dispose()` does nothing. |
 | Keyboard | `UiMenu` has no arrow-key navigation and no `menu` / `menuitem` roles. `UiTooltip` cannot be dismissed with `Escape`. |
-| Namespace casing | `AddGraphiteUi` is in `GraphiteUI.Extensions`. `GraphiteUi.Extensions` (lowercase) is different, real namespace of library helpers; wrong one fails to resolve. |
 | `UiRadioGroup<TValue>.Name` | Ignored outside browser (static SSR, prerender, Interactive Server): Blazor-generated `NameAttributeValue` wins. Applies only under WebAssembly or with `EditContext.ShouldUseFieldIdentifiers = false`. `name` attribute always wins. Posted field name can differ between prerender and WebAssembly. |
-| No XML docs shipped | `GenerateDocumentationFile` is absent from `GraphiteUi.csproj`, so no IntelliSense comments ship. This file is reference. |

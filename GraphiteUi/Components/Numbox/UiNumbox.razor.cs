@@ -4,7 +4,7 @@ using System.Numerics;
 
 namespace GraphiteUi.Components;
 
-public partial class UiNumbox<TValue> : UiInputFieldBase<TValue> 
+public partial class UiNumbox<TValue> : UiInputFieldBase<TValue>
     where TValue : INumber<TValue>
 {
     public static readonly bool IsFloatingPoint =

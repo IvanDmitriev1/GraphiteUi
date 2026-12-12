@@ -46,7 +46,7 @@ public sealed class UiNumboxTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_IntegerDefaults_EmitsNumericAttributes()
+    public void RenderIntegerDefaultsEmitsNumericAttributes()
     {
         var cut = RenderNumbox(5);
 
@@ -59,13 +59,13 @@ public sealed class UiNumboxTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_DoubleDefaults_EmitsDecimalAttributes() => AssertDecimalAttributes(RenderNumbox(1.25d));
+    public void RenderDoubleDefaultsEmitsDecimalAttributes() => AssertDecimalAttributes(RenderNumbox(1.25d));
 
     [Fact]
-    public void Render_DecimalDefaults_EmitsDecimalAttributes() => AssertDecimalAttributes(RenderNumbox(1.25m));
+    public void RenderDecimalDefaultsEmitsDecimalAttributes() => AssertDecimalAttributes(RenderNumbox(1.25m));
 
     [Fact]
-    public void Render_FloatDefaults_EmitsDecimalAttributes() => AssertDecimalAttributes(RenderNumbox(1.25f));
+    public void RenderFloatDefaultsEmitsDecimalAttributes() => AssertDecimalAttributes(RenderNumbox(1.25f));
 
     private static void AssertDecimalAttributes<T>(IRenderedComponent<UiNumbox<T>> cut)
         where T : System.Numerics.INumber<T>
@@ -77,7 +77,7 @@ public sealed class UiNumboxTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_InputModeAndStepAttributes_OverrideDefaults()
+    public void RenderInputModeAndStepAttributesOverrideDefaults()
     {
         var cut = RenderNumbox(5, configure: ps => ps
             .AddUnmatched("inputmode", "text")
@@ -89,7 +89,7 @@ public sealed class UiNumboxTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Input_ValidInteger_InvokesValueChanged()
+    public void InputValidIntegerInvokesValueChanged()
     {
         int? captured = null;
 
@@ -100,7 +100,7 @@ public sealed class UiNumboxTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public async Task Input_InvalidText_DoesNotInvokeValueChangedAndMarksInvalid()
+    public async Task InputInvalidTextDoesNotInvokeValueChangedAndMarksInvalid()
     {
         var calls = 0;
         var model = new ChoiceModel();
@@ -109,7 +109,7 @@ public sealed class UiNumboxTests : GraphiteUiTestContext
             .AddCascadingValue(editContext)
             .Add(p => p.Value, model.Number)
             .Add(p => p.ValueExpression, () => model.Number)
-            .Add(p => p.ValueChanged, (int _) => calls++)
+            .Add(p => p.ValueChanged, _ => calls++)
             .Add(p => p.DebounceDelay, 0));
 
         await cut.InvokeAsync(() => cut.Find("input").Input("abc"));
@@ -121,7 +121,7 @@ public sealed class UiNumboxTests : GraphiteUiTestContext
     [Theory]
     [InlineData("")]
     [InlineData("  ")]
-    public async Task Input_WhitespaceOrEmpty_IsRejected(string text)
+    public async Task InputWhitespaceOrEmptyIsRejected(string text)
     {
         var calls = 0;
         var model = new ChoiceModel();
@@ -130,7 +130,7 @@ public sealed class UiNumboxTests : GraphiteUiTestContext
             .AddCascadingValue(editContext)
             .Add(p => p.Value, model.Number)
             .Add(p => p.ValueExpression, () => model.Number)
-            .Add(p => p.ValueChanged, (int _) => calls++)
+            .Add(p => p.ValueChanged, _ => calls++)
             .Add(p => p.DebounceDelay, 0));
 
         await cut.InvokeAsync(() => cut.Find("input").Input(text));
@@ -140,7 +140,7 @@ public sealed class UiNumboxTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Input_RussianCultureDecimalComma_ParsesAsOnePointFive()
+    public void InputRussianCultureDecimalCommaParsesAsOnePointFive()
     {
         double? captured = null;
 
@@ -154,7 +154,7 @@ public sealed class UiNumboxTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Input_InvariantDecimalPoint_ParsesUnderRussianCulture()
+    public void InputInvariantDecimalPointParsesUnderRussianCulture()
     {
         double? captured = null;
 
@@ -168,7 +168,7 @@ public sealed class UiNumboxTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_RussianCulture_FormatsValueWithInvariantPoint()
+    public void RenderRussianCultureFormatsValueWithInvariantPoint()
     {
         string? rendered = null;
 
@@ -182,7 +182,7 @@ public sealed class UiNumboxTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Input_IntegerWithFraction_IsRejected()
+    public void InputIntegerWithFractionIsRejected()
     {
         int? captured = null;
 
@@ -196,7 +196,7 @@ public sealed class UiNumboxTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_WithoutEditContext_BindsAndReportsValid()
+    public void RenderWithoutEditContextBindsAndReportsValid()
     {
         int? captured = null;
 

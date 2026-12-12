@@ -25,7 +25,7 @@ public sealed class UiCheckboxTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_Defaults_EmitsUncheckedState()
+    public void RenderDefaultsEmitsUncheckedState()
     {
         var cut = RenderCheckbox();
 
@@ -50,7 +50,7 @@ public sealed class UiCheckboxTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_ValueTrue_SetsCheckedAndDataChecked()
+    public void RenderValueTrueSetsCheckedAndDataChecked()
     {
         var cut = RenderCheckbox(value: true);
 
@@ -59,7 +59,7 @@ public sealed class UiCheckboxTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Change_ToTrue_InvokesValueChangedAndSetsDataChecked()
+    public void ChangeToTrueInvokesValueChangedAndSetsDataChecked()
     {
         bool? captured = null;
         var cut = RenderCheckbox(value: false, onChanged: v => captured = v);
@@ -72,7 +72,7 @@ public sealed class UiCheckboxTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Change_ToFalse_InvokesValueChangedWithFalse()
+    public void ChangeToFalseInvokesValueChangedWithFalse()
     {
         bool? captured = null;
         var cut = RenderCheckbox(value: true, onChanged: v => captured = v);
@@ -83,7 +83,7 @@ public sealed class UiCheckboxTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Change_WhenReadOnly_DoesNotInvokeValueChanged()
+    public void ChangeWhenReadOnlyDoesNotInvokeValueChanged()
     {
         int changes = 0;
         var cut = RenderCheckbox(onChanged: _ => changes++, configure: ps => ps.Add(p => p.ReadOnly, true));
@@ -94,7 +94,7 @@ public sealed class UiCheckboxTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_Disabled_SetsDisabledAttributes()
+    public void RenderDisabledSetsDisabledAttributes()
     {
         var cut = RenderCheckbox(configure: ps => ps.Add(p => p.Disabled, true));
 
@@ -105,7 +105,7 @@ public sealed class UiCheckboxTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_ReadOnly_SetsReadOnlyAttributes()
+    public void RenderReadOnlySetsReadOnlyAttributes()
     {
         var cut = RenderCheckbox(configure: ps => ps.Add(p => p.ReadOnly, true));
 
@@ -116,7 +116,7 @@ public sealed class UiCheckboxTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public async Task Render_InvalidField_SetsAriaInvalidTrue()
+    public async Task RenderInvalidFieldSetsAriaInvalidTrue()
     {
         var model = new FlagModel();
         var editContext = new EditContext(model);
@@ -134,7 +134,7 @@ public sealed class UiCheckboxTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_WithoutEditContext_BindsAndReportsValid()
+    public void RenderWithoutEditContextBindsAndReportsValid()
     {
         bool? captured = null;
 
@@ -146,7 +146,7 @@ public sealed class UiCheckboxTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_ChildContent_RendersLabelPart()
+    public void RenderChildContentRendersLabelPart()
     {
         var cut = RenderCheckbox(configure: ps => ps.AddChildContent("Accept"));
 
@@ -154,7 +154,7 @@ public sealed class UiCheckboxTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_ClassAndUnmatchedAttributes_PassThroughOnLabel()
+    public void RenderClassAndUnmatchedAttributesPassThroughOnLabel()
     {
         var cut = RenderCheckbox(configure: ps => ps
             .Add(p => p.Class, "checkbox-raw px-2")

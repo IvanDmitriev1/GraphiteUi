@@ -1,5 +1,5 @@
 using GraphiteUi.Docs.Components;
-using GraphiteUI.Extensions;
+using GraphiteUi.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -13,11 +13,7 @@ builder.Services.AddGraphiteUi();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
-{
-    app.UseWebAssemblyDebugging();
-}
-else
+if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Error", createScopeForErrors: true);
     // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
@@ -25,7 +21,6 @@ else
 }
 
 app.UseHttpsRedirection();
-
 
 app.UseAntiforgery();
 

@@ -7,7 +7,7 @@ namespace GraphiteUi.Tests.Components;
 public sealed class UiToastHostDisconnectTests : GraphiteUiTestContext
 {
     [Fact]
-    public async Task Dispose_WhenCircuitDisconnected_DoesNotThrow()
+    public async Task DisposeWhenCircuitDisconnectedDoesNotThrow()
     {
         var module = JSInterop.SetupToastModule();
         module.SetupVoid("destroyUiToastHostBlazor", _ => true)

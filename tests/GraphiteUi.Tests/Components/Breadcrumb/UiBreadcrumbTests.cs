@@ -6,7 +6,7 @@ namespace GraphiteUi.Tests.Components;
 public sealed class UiBreadcrumbTests : GraphiteUiTestContext
 {
     [Fact]
-    public void Render_Defaults_EmitsNavWithList()
+    public void RenderDefaultsEmitsNavWithList()
     {
         var cut = Render<UiBreadcrumb>();
 
@@ -17,7 +17,7 @@ public sealed class UiBreadcrumbTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_CustomAriaLabel_OverridesLabel()
+    public void RenderCustomAriaLabelOverridesLabel()
     {
         var cut = Render<UiBreadcrumb>(ps => ps.Add(p => p.AriaLabel, "Trail"));
 
@@ -25,7 +25,7 @@ public sealed class UiBreadcrumbTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_Items_RenderInsideList()
+    public void RenderItemsRenderInsideList()
     {
         var cut = Render<UiBreadcrumb>(ps => ps.AddChildContent(builder =>
         {
@@ -41,7 +41,7 @@ public sealed class UiBreadcrumbTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_ClassAndUnmatchedAttributes_PassThroughUnchanged()
+    public void RenderClassAndUnmatchedAttributesPassThroughUnchanged()
     {
         var cut = Render<UiBreadcrumb>(ps => ps
             .Add(p => p.Class, "breadcrumb-raw px-2 px-4")

@@ -53,7 +53,7 @@ public sealed class UiSelectTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_Defaults_EmitsStructure()
+    public void RenderDefaultsEmitsStructure()
     {
         var cut = RenderSelect();
 
@@ -90,7 +90,7 @@ public sealed class UiSelectTests : GraphiteUiTestContext
     [InlineData(Size.Medium, "medium")]
     [InlineData(Size.Large, "large")]
     [InlineData((Size)99, "medium")]
-    public void Render_Size_NormalizesAttribute(Size size, string expected)
+    public void RenderSizeNormalizesAttribute(Size size, string expected)
     {
         var cut = RenderSelect(configure: ps => ps.Add(p => p.Size, size));
 
@@ -98,7 +98,7 @@ public sealed class UiSelectTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_Items_RenderOptions()
+    public void RenderItemsRenderOptions()
     {
         var cut = RenderSelect();
 
@@ -118,7 +118,7 @@ public sealed class UiSelectTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_SelectedValue_MarksOnlyMatchingItem()
+    public void RenderSelectedValueMarksOnlyMatchingItem()
     {
         var cut = RenderSelect("b");
 
@@ -132,7 +132,7 @@ public sealed class UiSelectTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Click_Item_InvokesValueChangedAndUpdatesInput()
+    public void ClickItemInvokesValueChangedAndUpdatesInput()
     {
         string? captured = null;
 
@@ -146,7 +146,7 @@ public sealed class UiSelectTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_DisabledItem_IsNativelyDisabled()
+    public void RenderDisabledItemIsNativelyDisabled()
     {
         var cut = RenderSelect(items: Items(("a", "Alpha", true), ("b", "Beta", false)));
 
@@ -159,7 +159,7 @@ public sealed class UiSelectTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_DisabledSelect_DisablesInputAndItems()
+    public void RenderDisabledSelectDisablesInputAndItems()
     {
         var cut = RenderSelect(configure: ps => ps.Add(p => p.Disabled, true));
 
@@ -171,7 +171,7 @@ public sealed class UiSelectTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_ReadOnlySelect_ReadOnlyAttributes()
+    public void RenderReadOnlySelectReadOnlyAttributes()
     {
         var cut = RenderSelect("a", configure: ps => ps.Add(p => p.ReadOnly, true));
 
@@ -184,7 +184,7 @@ public sealed class UiSelectTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Click_Clear_ResetsValueToDefault()
+    public void ClickClearResetsValueToDefault()
     {
         var calls = new List<string?>();
 
@@ -198,7 +198,7 @@ public sealed class UiSelectTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_ClearButton_IsDisabledOnlyWhileSelectionExists()
+    public void RenderClearButtonIsDisabledOnlyWhileSelectionExists()
     {
         var empty = RenderSelect();
         var selected = RenderSelect("a");
@@ -208,7 +208,7 @@ public sealed class UiSelectTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Click_IntegerItem_BindsTypedValue()
+    public void ClickIntegerItemBindsTypedValue()
     {
         int? captured = null;
         var model = new TypedModel();
@@ -216,7 +216,7 @@ public sealed class UiSelectTests : GraphiteUiTestContext
         var cut = Render<UiSelect<int>>(ps => ps
             .Add(p => p.Value, 0)
             .Add(p => p.ValueExpression, () => model.Number)
-            .Add(p => p.ValueChanged, (int v) => captured = v)
+            .Add(p => p.ValueChanged, v => captured = v)
             .Add(p => p.ChildContent, Items((1, "One", false), (2, "Two", false))));
         var option = cut.FindAll("[data-part='option']")[1];
         option.Click();
@@ -226,7 +226,7 @@ public sealed class UiSelectTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Click_EnumItem_BindsTypedValue()
+    public void ClickEnumItemBindsTypedValue()
     {
         DayOfWeek? captured = null;
         var model = new TypedModel();
@@ -234,7 +234,7 @@ public sealed class UiSelectTests : GraphiteUiTestContext
         var cut = Render<UiSelect<DayOfWeek>>(ps => ps
             .Add(p => p.Value, DayOfWeek.Sunday)
             .Add(p => p.ValueExpression, () => model.Day)
-            .Add(p => p.ValueChanged, (DayOfWeek v) => captured = v)
+            .Add(p => p.ValueChanged, v => captured = v)
             .Add(p => p.ChildContent, Items((DayOfWeek.Monday, "Mon", false), (DayOfWeek.Tuesday, "Tue", false))));
         var option = cut.FindAll("[data-part='option']")[0];
         option.Click();
@@ -244,7 +244,7 @@ public sealed class UiSelectTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Click_ClearOnNullableTypedValue_GivesNull()
+    public void ClickClearOnNullableTypedValueGivesNull()
     {
         var calls = new List<int?>();
         var model = new TypedModel { Nullable = 1 };
@@ -252,7 +252,7 @@ public sealed class UiSelectTests : GraphiteUiTestContext
         var cut = Render<UiSelect<int?>>(ps => ps
             .Add(p => p.Value, model.Nullable)
             .Add(p => p.ValueExpression, () => model.Nullable)
-            .Add(p => p.ValueChanged, (int? v) => calls.Add(v))
+            .Add(p => p.ValueChanged, v => calls.Add(v))
             .Add(p => p.ChildContent, Items<int?>((1, "One", false), (2, "Two", false))));
         cut.Find("[data-part='clear']").Click();
 
@@ -260,7 +260,7 @@ public sealed class UiSelectTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_Label_AssociatesLabelAndInputId()
+    public void RenderLabelAssociatesLabelAndInputId()
     {
         var cut = RenderSelect(configure: ps => ps
             .Add(p => p.Label, "Pick")
@@ -272,7 +272,7 @@ public sealed class UiSelectTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_DescriptionAndAriaDescribedBy_AppendDescriptionId()
+    public void RenderDescriptionAndAriaDescribedByAppendDescriptionId()
     {
         var cut = RenderSelect(configure: ps => ps
             .Add(p => p.Description, "Help")
@@ -284,7 +284,7 @@ public sealed class UiSelectTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_CustomTexts_OverrideDefaults()
+    public void RenderCustomTextsOverrideDefaults()
     {
         var cut = RenderSelect(configure: ps => ps
             .Add(p => p.ClearText, "Reset")
@@ -295,7 +295,7 @@ public sealed class UiSelectTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public async Task Render_InvalidField_SetsInvalidAttributes()
+    public async Task RenderInvalidFieldSetsInvalidAttributes()
     {
         var model = new ChoiceModel();
         var editContext = new EditContext(model);
@@ -313,7 +313,7 @@ public sealed class UiSelectTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_WithoutEditContext_BindsSelection()
+    public void RenderWithoutEditContextBindsSelection()
     {
         string? captured = null;
 
@@ -324,7 +324,7 @@ public sealed class UiSelectTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_ClassAndUnmatchedAttributes_PassThroughUnchanged()
+    public void RenderClassAndUnmatchedAttributesPassThroughUnchanged()
     {
         var cut = RenderSelect(configure: ps => ps
             .Add(p => p.Class, "select-raw px-2")

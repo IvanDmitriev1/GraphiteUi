@@ -7,7 +7,7 @@ namespace GraphiteUi.Tests.Components;
 public sealed class UiAvatarTests : GraphiteUiTestContext
 {
     [Fact]
-    public void Render_Defaults_EmitsRootAndPlaceholderInitials()
+    public void RenderDefaultsEmitsRootAndPlaceholderInitials()
     {
         var cut = Render<UiAvatar>();
 
@@ -23,7 +23,7 @@ public sealed class UiAvatarTests : GraphiteUiTestContext
     [InlineData(Size.Medium, "medium")]
     [InlineData(Size.Large, "large")]
     [InlineData((Size)99, "medium")]
-    public void Render_Size_NormalizesAttribute(Size size, string expected)
+    public void RenderSizeNormalizesAttribute(Size size, string expected)
     {
         var cut = Render<UiAvatar>(ps => ps.Add(p => p.Size, size));
 
@@ -37,7 +37,7 @@ public sealed class UiAvatarTests : GraphiteUiTestContext
     [InlineData("", "?")]
     [InlineData(" ", "?")]
     [InlineData(null, "?")]
-    public void Render_Name_ComputesInitials(string? name, string expected)
+    public void RenderNameComputesInitials(string? name, string expected)
     {
         var cut = Render<UiAvatar>(ps => ps.Add(p => p.Name, name));
 
@@ -45,7 +45,7 @@ public sealed class UiAvatarTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_Src_RendersImageInsteadOfInitials()
+    public void RenderSrcRendersImageInsteadOfInitials()
     {
         var cut = Render<UiAvatar>(ps => ps
             .Add(p => p.Src, "ada.png")
@@ -58,7 +58,7 @@ public sealed class UiAvatarTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_CustomAlt_RendersAltText()
+    public void RenderCustomAltRendersAltText()
     {
         var cut = Render<UiAvatar>(ps => ps
             .Add(p => p.Src, "ada.png")
@@ -68,7 +68,7 @@ public sealed class UiAvatarTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_WhitespaceSrc_FallsBackToInitials()
+    public void RenderWhitespaceSrcFallsBackToInitials()
     {
         var cut = Render<UiAvatar>(ps => ps
             .Add(p => p.Src, "  ")
@@ -79,7 +79,7 @@ public sealed class UiAvatarTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_ClassAndUnmatchedAttributes_PassThroughUnchanged()
+    public void RenderClassAndUnmatchedAttributesPassThroughUnchanged()
     {
         var cut = Render<UiAvatar>(ps => ps
             .Add(p => p.Class, "avatar-raw px-2 px-4")

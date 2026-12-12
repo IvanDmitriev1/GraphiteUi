@@ -1,4 +1,4 @@
-﻿namespace GraphiteUi.Components;
+namespace GraphiteUi.Components;
 
 internal sealed class DialogInstance<TDialog>(
     DialogId id,
@@ -7,7 +7,7 @@ internal sealed class DialogInstance<TDialog>(
     : DialogInstanceBase<TDialog>(id, options, parameters)
     where TDialog : BaseDialog
 {
-    private readonly TaskCompletionSource _tcs = 
+    private readonly TaskCompletionSource _tcs =
         new(TaskCreationOptions.RunContinuationsAsynchronously);
 
     public override Task WaitAsync(CancellationToken ct) => _tcs.Task.WaitAsync(ct);
@@ -26,6 +26,6 @@ internal sealed class DialogInstance<TDialog, TResult>(
         new(TaskCreationOptions.RunContinuationsAsynchronously);
 
     public override Task<DialogResult<TResult>> WaitAsync(CancellationToken ct) => _tcs.Task.WaitAsync(ct);
-    public void SetResult(TResult result) => _tcs.TrySetResult(DialogResult<TResult>.FromValue(result));
-    public override void Close() => _tcs.TrySetResult(DialogResult<TResult>.Canceled);
+    public void SetResult(TResult result) => _tcs.TrySetResult(new DialogResult<TResult>(result, false));
+    public override void Close() => _tcs.TrySetResult(new DialogResult<TResult>(default, true));
 }

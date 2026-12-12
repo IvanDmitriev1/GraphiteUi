@@ -7,7 +7,7 @@ namespace GraphiteUi.Tests.Components;
 public sealed class UiButtonTests : GraphiteUiTestContext
 {
     [Fact]
-    public void Render_Defaults_EmitsNormalizedDataAttributes()
+    public void RenderDefaultsEmitsNormalizedDataAttributes()
     {
         var cut = Render<UiButton>();
 
@@ -28,7 +28,7 @@ public sealed class UiButtonTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_Loading_SetsAriaBusyAndRendersSpinner()
+    public void RenderLoadingSetsAriaBusyAndRendersSpinner()
     {
         var cut = Render<UiButton>(ps => ps.Add(p => p.IsLoading, true));
 
@@ -42,7 +42,7 @@ public sealed class UiButtonTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_LoadingAsAnchor_DoesNotSetNativeDisabled()
+    public void RenderLoadingAsAnchorDoesNotSetNativeDisabled()
     {
         var cut = Render<UiButton>(ps => ps
             .Add(p => p.As, "a")
@@ -55,7 +55,7 @@ public sealed class UiButtonTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_Disabled_SetsNativeDisabledAndDataDisabled()
+    public void RenderDisabledSetsNativeDisabledAndDataDisabled()
     {
         var cut = Render<UiButton>(ps => ps.Add(p => p.Disabled, true));
 
@@ -74,7 +74,7 @@ public sealed class UiButtonTests : GraphiteUiTestContext
     [InlineData(ThemeColor.Info, "info")]
     [InlineData(ThemeColor.Inherit, "inherit")]
     [InlineData((ThemeColor)99, "primary")]
-    public void Render_Color_NormalizesAttribute(ThemeColor color, string expected)
+    public void RenderColorNormalizesAttribute(ThemeColor color, string expected)
     {
         var cut = Render<UiButton>(ps => ps.Add(p => p.Color, color));
 
@@ -86,7 +86,7 @@ public sealed class UiButtonTests : GraphiteUiTestContext
     [InlineData(Size.Medium, "medium")]
     [InlineData(Size.Large, "large")]
     [InlineData((Size)99, "medium")]
-    public void Render_Size_NormalizesAttribute(Size size, string expected)
+    public void RenderSizeNormalizesAttribute(Size size, string expected)
     {
         var cut = Render<UiButton>(ps => ps.Add(p => p.Size, size));
 
@@ -99,7 +99,7 @@ public sealed class UiButtonTests : GraphiteUiTestContext
     [InlineData(ButtonVariant.Ghost, "ghost")]
     [InlineData(ButtonVariant.Link, "link")]
     [InlineData((ButtonVariant)99, "solid")]
-    public void Render_Variant_NormalizesAttribute(ButtonVariant variant, string expected)
+    public void RenderVariantNormalizesAttribute(ButtonVariant variant, string expected)
     {
         var cut = Render<UiButton>(ps => ps.Add(p => p.Variant, variant));
 
@@ -110,7 +110,7 @@ public sealed class UiButtonTests : GraphiteUiTestContext
     [InlineData(ButtonType.Button, "button")]
     [InlineData(ButtonType.Submit, "submit")]
     [InlineData(ButtonType.Reset, "reset")]
-    public void Render_Type_MapsToHtmlType(ButtonType type, string expected)
+    public void RenderTypeMapsToHtmlType(ButtonType type, string expected)
     {
         var cut = Render<UiButton>(ps => ps.Add(p => p.Type, type));
 
@@ -118,14 +118,14 @@ public sealed class UiButtonTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_UnknownType_Throws()
+    public void RenderUnknownTypeThrows()
     {
         Assert.Throws<ArgumentOutOfRangeException>(
             () => Render<UiButton>(ps => ps.Add(p => p.Type, (ButtonType)99)));
     }
 
     [Fact]
-    public void Render_IconOnly_SetsDataIconOnlyTrue()
+    public void RenderIconOnlySetsDataIconOnlyTrue()
     {
         var cut = Render<UiButton>(ps => ps.Add(p => p.IconOnly, true));
 
@@ -133,7 +133,7 @@ public sealed class UiButtonTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_StartAndEndContent_RenderInsideContentPartInOrder()
+    public void RenderStartAndEndContentRenderInsideContentPartInOrder()
     {
         var cut = Render<UiButton>(ps => ps
             .Add(p => p.StartContent, "S")
@@ -144,7 +144,7 @@ public sealed class UiButtonTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Click_WhenEnabled_InvokesOnClickOnce()
+    public void ClickWhenEnabledInvokesOnClickOnce()
     {
         int clicks = 0;
         var cut = Render<UiButton>(ps => ps.Add(p => p.OnClick, () => clicks++));
@@ -155,7 +155,7 @@ public sealed class UiButtonTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Click_WhenLoadingAsAnchor_DoesNotInvokeOnClick()
+    public void ClickWhenLoadingAsAnchorDoesNotInvokeOnClick()
     {
         int clicks = 0;
         var cut = Render<UiButton>(ps => ps
@@ -169,7 +169,7 @@ public sealed class UiButtonTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Click_WhenDisabledAsAnchor_DoesNotInvokeOnClick()
+    public void ClickWhenDisabledAsAnchorDoesNotInvokeOnClick()
     {
         int clicks = 0;
         var cut = Render<UiButton>(ps => ps
@@ -183,7 +183,7 @@ public sealed class UiButtonTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_ClassAndUnmatchedAttributes_PassThroughUnchanged()
+    public void RenderClassAndUnmatchedAttributesPassThroughUnchanged()
     {
         var cut = Render<UiButton>(ps => ps
             .Add(p => p.Class, "my-btn x")

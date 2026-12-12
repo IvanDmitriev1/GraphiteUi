@@ -6,7 +6,7 @@ namespace GraphiteUi.Tests.Components;
 public sealed class UiMenuItemTests : GraphiteUiTestContext
 {
     [Fact]
-    public void Render_WithoutHref_RendersButton()
+    public void RenderWithoutHrefRendersButton()
     {
         var cut = Render<UiMenuItem>(ps => ps.AddChildContent("Item"));
 
@@ -22,7 +22,7 @@ public sealed class UiMenuItemTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_WithHref_RendersAnchor()
+    public void RenderWithHrefRendersAnchor()
     {
         var cut = Render<UiMenuItem>(ps => ps
             .Add(p => p.Href, "/x")
@@ -38,7 +38,7 @@ public sealed class UiMenuItemTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_WhitespaceHref_RendersButton()
+    public void RenderWhitespaceHrefRendersButton()
     {
         var cut = Render<UiMenuItem>(ps => ps.Add(p => p.Href, " "));
 
@@ -46,7 +46,7 @@ public sealed class UiMenuItemTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_DisabledButton_SetsNativeDisabled()
+    public void RenderDisabledButtonSetsNativeDisabled()
     {
         var cut = Render<UiMenuItem>(ps => ps.Add(p => p.Disabled, true));
 
@@ -57,7 +57,7 @@ public sealed class UiMenuItemTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_DisabledAnchor_OmitsHref()
+    public void RenderDisabledAnchorOmitsHref()
     {
         var cut = Render<UiMenuItem>(ps => ps
             .Add(p => p.Href, "/x")
@@ -71,7 +71,7 @@ public sealed class UiMenuItemTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_StartAndEndContent_RenderAroundChildContent()
+    public void RenderStartAndEndContentRenderAroundChildContent()
     {
         var cut = Render<UiMenuItem>(ps => ps
             .Add(p => p.StartContent, "S")
@@ -82,7 +82,7 @@ public sealed class UiMenuItemTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Click_WhenEnabled_InvokesOnClickOnce()
+    public void ClickWhenEnabledInvokesOnClickOnce()
     {
         int clicks = 0;
         var cut = Render<UiMenuItem>(ps => ps.Add(p => p.OnClick, () => clicks++));
@@ -93,7 +93,7 @@ public sealed class UiMenuItemTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Click_WhenDisabledAnchor_DoesNotInvokeOnClick()
+    public void ClickWhenDisabledAnchorDoesNotInvokeOnClick()
     {
         int clicks = 0;
         var cut = Render<UiMenuItem>(ps => ps
@@ -107,7 +107,7 @@ public sealed class UiMenuItemTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Render_ClassAndUnmatchedAttributes_PassThroughUnchanged()
+    public void RenderClassAndUnmatchedAttributesPassThroughUnchanged()
     {
         var cut = Render<UiMenuItem>(ps => ps
             .Add(p => p.Class, "item-raw px-2 px-4")

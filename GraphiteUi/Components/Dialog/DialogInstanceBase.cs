@@ -23,7 +23,6 @@ internal abstract class DialogInstanceBase<TDialog> : IDialogInstance
     public abstract Task WaitAsync(CancellationToken ct);
     public abstract void Close();
 
-
     private RenderFragment CreateDialogMarkup(IReadOnlyDictionary<string, object>? parameters) => builder =>
     {
         int seq = 0;

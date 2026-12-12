@@ -15,23 +15,23 @@ public sealed class ToastServiceTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Show_WithoutHost_ThrowsInvalidOperation()
+    public void ShowWithoutHostThrowsInvalidOperation()
     {
         var ex = Assert.Throws<InvalidOperationException>(() => ToastService.Show(new ToastOptions()));
 
-        Assert.Contains("UiToastHost", ex.Message);
+        Assert.Contains("UiToastHost", ex.Message, StringComparison.Ordinal);
     }
 
     [Fact]
-    public void Clear_WithoutHost_ThrowsInvalidOperation()
+    public void ClearWithoutHostThrowsInvalidOperation()
     {
         var ex = Assert.Throws<InvalidOperationException>(() => ToastService.Clear());
 
-        Assert.Contains("UiToastHost", ex.Message);
+        Assert.Contains("UiToastHost", ex.Message, StringComparison.Ordinal);
     }
 
     [Fact]
-    public void Show_WithHost_RendersToastInHost()
+    public void ShowWithHostRendersToastInHost()
     {
         var cut = RenderHost();
 
@@ -41,7 +41,7 @@ public sealed class ToastServiceTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Clear_WithHost_RemovesAllToasts()
+    public void ClearWithHostRemovesAllToasts()
     {
         var cut = RenderHost();
         ToastService.Show(new ToastOptions { Title = "One" });
@@ -54,7 +54,7 @@ public sealed class ToastServiceTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public async Task Show_AfterHostDisposed_ThrowsInvalidOperation()
+    public async Task ShowAfterHostDisposedThrowsInvalidOperation()
     {
         RenderHost();
         await DisposeComponentsAsync();
@@ -63,7 +63,7 @@ public sealed class ToastServiceTests : GraphiteUiTestContext
     }
 
     [Fact]
-    public void Show_NullOptions_ThrowsArgumentNull()
+    public void ShowNullOptionsThrowsArgumentNull()
     {
         RenderHost();
 
