@@ -42,6 +42,15 @@ Layout hosts, both with an interactive render mode:
 <UiToastHost @rendermode="InteractiveServer" />
 ```
 
+Reconnect popup: once per app in `App.razor` `<body>`, no render mode. Replaces the framework default UI when the Interactive Server (or Auto, on the server circuit) circuit drops. Never shown in static SSR or WebAssembly.
+
+```razor
+<body>
+    <UiReconnectModal />
+    <Routes />
+</body>
+```
+
 Missing host throws at call time: `InvalidOperationException("No DialogHost present. Place <DialogHost /> in your layout.")` (same shape for `UiToastHost`).
 
 Dark theme: `class="dark"` or `data-theme="dark"` on `<html>`. Light is the default.
@@ -339,6 +348,13 @@ Base: `ComponentBase` (no `Class` / `As` / `AdditionalAttributes`) · Root: `<la
 
 Throws `InvalidOperationException` in `OnInitialized` when not nested in a `UiRadioGroup<TValue>`.
 
+### `UiReconnectModal`
+Base: `UiComponentBase` · Root: `<dialog open id="components-reconnect-modal" data-ui="reconnect-modal">`; `open`, `id`, `data-ui` and `aria-label="Connection lost"` fixed after the attribute splat; `As` ignored · Interactive: none, pure CSS
+
+No own parameters. Only `Class` and `AdditionalAttributes` from the base type; both land on the root. Text is fixed English.
+
+Non-modal dialog, always `open`, hidden by CSS. Blazor sets state classes (`components-reconnect-show`, `-retrying`, `-failed`, `-rejected`, `-paused`, `-resume-failed`, `-hide`) on the root and fills the counter spans by id; CSS shows the fixed centered card and the matching message (`data-part="message"`). Backdrop is a box-shadow on the root; no `::backdrop`. No buttons: terminal states tell the user to reload.
+
 ### `UiSelect<TValue>`
 Base: `UiInputFieldBase<TValue>` (`[CascadingTypeParameter]`) · Root: `<div data-ui="select">` around a `UiPopup` · Interactive: JS (`uiSelect.js` filters and handles keys)
 
@@ -617,7 +633,10 @@ Parameters that compile but do nothing; behaviors that surprise consumers. Do no
 | `UiAlert` dismiss | Dismiss only raises `VisibleChanged` and `OnDismiss`. Without `@bind-Visible` the alert stays visible. |
 | `DialogOptions.Default` | `Classes` is settable on the shared instance. Never mutate `DialogOptions.Default`. |
 | `UiDrawer` open state | No `Open` / `OpenChanged`. `@bind-Open` compiles (falls into `AdditionalAttributes`) and does nothing. |
-| `As` ignored | `UiDivider`, `UiDrawer`, `UiMenu`, `UiMenuItem`, `UiPopup`, `UiToast`, `UiToastHost`, `DialogHost`. |
+| `As` ignored | `UiDivider`, `UiDrawer`, `UiMenu`, `UiMenuItem`, `UiPopup`, `UiReconnectModal`, `UiToast`, `UiToastHost`, `DialogHost`. |
+| `UiReconnectModal` text | Fixed English; no localization parameter. |
+| `UiReconnectModal` buttons | No Retry or Resume button; user must reload. |
+| `UiReconnectModal` layering | Non-modal dialog, not in the top layer; an already-open `UiDialog` (native modal) renders above it. |
 | `Class` ignored | `UiToast` (use `ToastOptions.Class`) and `DialogHost`. |
 | `AdditionalAttributes` ignored | `DialogHost`. |
 | No `Class` / `As` / `AdditionalAttributes` parameters | `UiBreadcrumbItem`, `UiRadio<TValue>`, `UiSelectItem<TValue>`. An attribute on them fails at runtime, not at compile time. |
