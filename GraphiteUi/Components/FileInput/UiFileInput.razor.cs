@@ -27,12 +27,6 @@ public partial class UiFileInput : UiInputBase<IReadOnlyList<IBrowserFile>>
         }
     }
 
-    protected override void OnInitialized()
-    {
-        base.OnInitialized();
-        CurrentValue = [];
-    }
-
     protected override bool TryParseValueFromString(string? value,
         [MaybeNullWhen(false)] out IReadOnlyList<IBrowserFile> result,
         [NotNullWhen(false)] out string? validationErrorMessage)

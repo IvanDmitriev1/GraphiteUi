@@ -11,6 +11,17 @@ public sealed class UiFileInputTests : GraphiteUiTestContext
         public IReadOnlyList<IBrowserFile> Files { get; set; } = [];
     }
 
+    private sealed class StubBrowserFile : IBrowserFile
+    {
+        public string Name => "stub.txt";
+        public DateTimeOffset LastModified => DateTimeOffset.UnixEpoch;
+        public long Size => 0;
+        public string ContentType => "text/plain";
+
+        public Stream OpenReadStream(long maxAllowedSize = 512000, CancellationToken cancellationToken = default) =>
+            Stream.Null;
+    }
+
     private static InputFileContent[] Files(int count) =>
         [.. Enumerable.Range(1, count).Select(i => InputFileContent.CreateFromText("content", $"file{i}.txt"))];
 
@@ -41,6 +52,26 @@ public sealed class UiFileInputTests : GraphiteUiTestContext
         Assert.Empty(cut.FindAll("[data-part='label']"));
         Assert.Empty(cut.FindAll("[data-part='error']"));
         Assert.Empty(cut.FindAll("[data-part='info']"));
+    }
+
+    [Fact]
+    public void RenderBoundFieldEmitsNameAttribute()
+    {
+        var cut = RenderFileInput();
+
+        Assert.Equal("model.Files", cut.Find("input[type='file']").GetAttribute("name"));
+    }
+
+    [Fact]
+    public void RenderKeepsBoundInitialValue()
+    {
+        var model = new FileModel { Files = [new StubBrowserFile(), new StubBrowserFile()] };
+
+        var cut = Render<UiFileInput>(ps => ps
+            .Add(p => p.Value, model.Files)
+            .Add(p => p.ValueExpression, () => model.Files));
+
+        Assert.Equal("2 file(s) selected", cut.Find("[data-part='info']").CompactText());
     }
 
     [Fact]

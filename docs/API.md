@@ -242,7 +242,7 @@ Keys: `Escape` closes open drawer and focuses its toggle, when `CloseOnEscape` i
 Uncontrolled: no `Open` / `OpenChanged`. `Class` and `AdditionalAttributes` land on the overlay element; `As` is ignored.
 
 ### `UiFileInput`
-Base: `UiInputBase<IReadOnlyList<IBrowserFile>>` · Root: `<div data-ui="file-input">` (`Class` lands here; `AdditionalAttributes` go on the `<InputFile>`) · Interactive: needs an interactive render mode
+Base: `UiInputBase<IReadOnlyList<IBrowserFile>>` · Root: `<div data-ui="file-input">` (`Class` lands here; `AdditionalAttributes` go on the `<InputFile>`) · Interactive: `FilesChanged`, `MaxFiles`; form post binding works in static SSR
 
 | Parameter | Type | Default | Notes |
 |---|---|---|---|
@@ -251,7 +251,9 @@ Base: `UiInputBase<IReadOnlyList<IBrowserFile>>` · Root: `<div data-ui="file-in
 | `MaxFiles` | `int` | `10` | Applied only when `Multiple`, as `Math.Max(1, MaxFiles)`. Selection over limit is rejected, not truncated: shows `role="alert"` message ("Select up to N files." or "Select 1 file."), leaves value unchanged, `FilesChanged` does not fire. |
 | `FilesChanged` | `EventCallback<IReadOnlyList<IBrowserFile>>` | | Fires after `CurrentValue` is set. |
 
-`OnInitialized` sets value to empty list. `TryParseValueFromString` throws `NotSupportedException`; never bind `CurrentValueAsString` (same as `UiCheckbox`).
+Static SSR: `<InputFile>` gets `name` from bound field; posted files bind to value. Form needs `enctype="multipart/form-data"` (`EditForm` does not set it). `Enhance` works. SSR no `MaxFiles` check.
+
+`TryParseValueFromString` throws `NotSupportedException`; never bind `CurrentValueAsString` (same as `UiCheckbox`).
 
 ### `UiMenu`
 Base: `UiComponentBase` · Root: the `UiPopup` root (`data-ui="popup"`, `data-menu="true"`); `As` ignored · Interactive: JS (`uiPopup.js`)
@@ -610,7 +612,6 @@ Parameters that compile but do nothing; behaviors that surprise consumers. Do no
 | Item | Detail |
 |---|---|
 | `UiSelect<TValue>` non-nullable `TValue` | `int`, enum or `Guid` always counts as selected. Use a nullable `TValue` for an optional value. |
-| `UiFileInput` initial value | `OnInitialized` sets the value to an empty list. This marks a bound `EditContext` field modified and overwrites an initial value. |
 | `IToastService` before the host renders | `Show` and `Clear` throw `InvalidOperationException` until `UiToastHost` has rendered interactively once. Not usable during prerender. |
 | `IDialogService.ShowAsync` threading | Call on the renderer's dispatcher. From a background thread wrap it in `InvokeAsync`. |
 | `UiAlert` dismiss | Dismiss only raises `VisibleChanged` and `OnDismiss`. Without `@bind-Visible` the alert stays visible. |
