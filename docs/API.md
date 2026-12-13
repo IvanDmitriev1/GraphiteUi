@@ -42,7 +42,7 @@ Layout hosts, both with an interactive render mode:
 <UiToastHost @rendermode="InteractiveServer" />
 ```
 
-Reconnect popup: once per app in `App.razor` `<body>`, no render mode. Replaces the framework default UI when the Interactive Server (or Auto, on the server circuit) circuit drops. Never shown in static SSR or WebAssembly.
+Reconnect popup: once per app, directly in `App.razor` `<body>`, no render mode. Never inside layouts, `@Body` or interactive components: enhanced navigation can replace the element Blazor cached. Remove the Blazor Web App template `ReconnectModal`: duplicate `id="components-reconnect-modal"` breaks both. Replaces the framework default UI when the Interactive Server (or Auto, on the server circuit) circuit drops. Never shown in static SSR or WebAssembly.
 
 ```razor
 <body>
@@ -349,11 +349,11 @@ Base: `ComponentBase` (no `Class` / `As` / `AdditionalAttributes`) · Root: `<la
 Throws `InvalidOperationException` in `OnInitialized` when not nested in a `UiRadioGroup<TValue>`.
 
 ### `UiReconnectModal`
-Base: `UiComponentBase` · Root: `<dialog open id="components-reconnect-modal" data-ui="reconnect-modal">`; `open`, `id`, `data-ui` and `aria-label="Connection lost"` fixed after the attribute splat; `As` ignored · Interactive: none, pure CSS
+Base: `UiComponentBase` · Root: `<dialog open id="components-reconnect-modal" data-ui="reconnect-modal">`; `open`, `id`, `data-ui`, `data-permanent` and `aria-label="Connection lost"` fixed after the attribute splat; `As` ignored · Interactive: none, pure CSS
 
 No own parameters. Only `Class` and `AdditionalAttributes` from the base type; both land on the root. Text is fixed English.
 
-Non-modal dialog, always `open`, hidden by CSS. Blazor sets state classes (`components-reconnect-show`, `-retrying`, `-failed`, `-rejected`, `-paused`, `-resume-failed`, `-hide`) on the root and fills the counter spans by id; CSS shows the fixed centered card and the matching message (`data-part="message"`). Backdrop is a box-shadow on the root; no `::backdrop`. No buttons: terminal states tell the user to reload.
+Non-modal dialog, always `open`, hidden by CSS. Blazor sets state classes (`components-reconnect-show`, `-retrying`, `-failed`, `-rejected`, `-paused`, `-resume-failed`, `-hide`) on the root and fills the counter spans by id; CSS shows the fixed centered card and the matching message (`data-part="message"`). Backdrop is a box-shadow on the root; no `::backdrop`. A transparent `::before` layer blocks clicks on the page behind; `:root:has(...)` sets `overflow: hidden` to lock page scroll while a state class is set. `data-permanent` keeps state classes through enhanced navigation. No buttons: terminal states tell the user to reload.
 
 ### `UiSelect<TValue>`
 Base: `UiInputFieldBase<TValue>` (`[CascadingTypeParameter]`) · Root: `<div data-ui="select">` around a `UiPopup` · Interactive: JS (`uiSelect.js` filters and handles keys)
@@ -582,7 +582,7 @@ Roles are utility classes named for what color means; write these. Primitives (`
 | Success / Warning / Danger / Info | `<name>`, `<name>-hover`, `<name>-active`, `<name>-foreground`, `<name>-subtle`, `<name>-subtle-foreground`, `<name>-border` |
 | Shimmer | `shimmer-from`, `shimmer-via` |
 | Text scale | `text-h1`...`text-h6`, `text-body-lg`, `text-body`, `text-body-sm`, `text-caption`, `text-heading` |
-| Radius | `rounded-sm/md/lg/xl`: controls `md`, containers `lg`, dialog `xl` |
+| Radius | `rounded-sm/md/lg/xl`: controls `md`, containers `lg`, dialog `md` |
 | Shadows | `shadow-xs/sm/md/lg/xl/2xl` |
 
 Usage: `class="text-body-sm text-muted-foreground bg-surface1"`. Hover and active are roles, not shades: use `hover:bg-accent-hover`, never a numbered step. Border roles read `border-border`, `border-control`, `border-focus`, `border-invalid` and so on; doubled word in `border-border` is Tailwind prefix plus role name. Adding role: Tailwind builds `bg-X`, `text-X`, `border-X` and `ring-X` from one `--color-X`, so border role is `--color-control`, not `--color-border-control` (compiles to `border-border-control` and leaves `border-control` undefined).

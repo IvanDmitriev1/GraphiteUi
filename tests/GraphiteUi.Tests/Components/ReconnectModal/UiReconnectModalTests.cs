@@ -34,6 +34,14 @@ public sealed class UiReconnectModalTests : GraphiteUiTestContext
     }
 
     [Fact]
+    public void RenderEmitsPermanentMarkerForEnhancedNavigation()
+    {
+        var cut = Render<UiReconnectModal>();
+
+        Assert.True(cut.Find("dialog").HasAttribute("data-permanent"));
+    }
+
+    [Fact]
     public void RenderEmitsNoRoleOrAriaModal()
     {
         var cut = Render<UiReconnectModal>();

@@ -9,6 +9,9 @@
         @apply fixed inset-0 z-[150] m-auto flex flex-col items-center gap-4 box-border h-fit w-80 max-w-[calc(100dvw-2rem)] p-8 rounded-md border outline-none bg-surface3 text-surface3-foreground border-border-strong shadow-[0_0_0_100vmax_var(--color-scrim),0_25px_50px_-12px_rgb(0_0_0/0.25)];
     }
     :where([data-ui="reconnect-modal"].components-reconnect-hide) { @apply hidden; }
+    :where(:root:has([data-ui="reconnect-modal"]:is(.components-reconnect-show, .components-reconnect-retrying, .components-reconnect-failed, .components-reconnect-rejected, .components-reconnect-paused, .components-reconnect-resume-failed))) { @apply overflow-hidden; }
+    /* Transparent full-screen layer: blocks clicks on the page behind while the circuit is down. */
+    :where([data-ui="reconnect-modal"])::before { content: ""; @apply fixed inset-0 -z-10; }
 
     :where([data-ui="reconnect-modal"] > [data-part="message"]) { @apply m-0 text-center text-body; }
     :where([data-ui="reconnect-modal"] > [data-part="message"],

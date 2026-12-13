@@ -7,6 +7,7 @@
         id="components-reconnect-modal"
         data-ui="reconnect-modal"
         aria-label="Connection lost"
+        data-permanent
         data-nosnippet>
     <div data-part="spinner" aria-hidden="true">
         <div data-part="ripple"></div>
@@ -18,6 +19,6 @@
     </p>
     <p data-part="message" data-state="failed" role="alert">Failed to rejoin. Reload the page.</p>
     <p data-part="message" data-state="rejected" role="alert">The server dropped the session. Reload the page.</p>
-    <p data-part="message" data-state="paused" role="alert">The session has been paused by the server. Reload the page.</p>
+    <p data-part="message" data-state="paused" role="alert">The session has been paused. Reload the page.</p>
     <p data-part="message" data-state="resume-failed" role="alert">Failed to resume the session. Reload the page.</p>
 </dialog>
