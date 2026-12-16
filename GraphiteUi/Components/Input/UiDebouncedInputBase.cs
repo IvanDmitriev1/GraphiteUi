@@ -55,6 +55,8 @@ public abstract class UiDebouncedInputBase<TValue> : UiInputBase<TValue>
         {
             _disposed = true;
             _cts?.Cancel();
+            _cts?.Dispose();
+            _cts = null;
         }
         base.Dispose(disposing);
     }

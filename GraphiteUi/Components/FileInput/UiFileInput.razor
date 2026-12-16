@@ -8,11 +8,18 @@
     }
 
     <InputFile data-part="input"
+               name="@NameAttributeValue"
                multiple="@Multiple"
                disabled="@Disabled"
-               aria-invalid="@IsInvalid.ToAttributeValue()"
+               aria-invalid="@((IsInvalid || _limitError is not null).ToAttributeValue())"
                @attributes="@AdditionalAttributes"
+               aria-describedby="@DescribedBy"
                OnChange="OnFilesChangedAsync" />
+
+    @if (_limitError is not null)
+    {
+        <div id="@_errorId" data-part="error" role="alert">@_limitError</div>
+    }
 
     @if ((CurrentValue?.Count ?? 0) > 0)
     {

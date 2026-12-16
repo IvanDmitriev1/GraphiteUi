@@ -14,7 +14,6 @@ public partial class UiTextbox : UiInputFieldBase<string>
     /// </remarks>
     [Parameter] public InputType Type { get; set; } = InputType.Text;
 
-
     protected override void OnParametersSet()
     {
         base.OnParametersSet();

@@ -1,6 +1,5 @@
 using GraphiteUi.Common;
 using GraphiteUi.Components.Bases;
-using GraphiteUi.Extensions;
 using Microsoft.AspNetCore.Components;
 
 namespace GraphiteUi.Components;

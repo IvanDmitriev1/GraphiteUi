@@ -10,7 +10,7 @@ internal abstract class DialogInstanceBase<TDialog> : IDialogInstance
         Id = id;
         Options = options;
         _zIndexStyle = $"z-index: {Id.Value + 100}";
-        Render = BuildRender(parameters);
+        Render = CreateDialogMarkup(parameters);
     }
 
     public DialogId Id { get; }
@@ -22,18 +22,6 @@ internal abstract class DialogInstanceBase<TDialog> : IDialogInstance
 
     public abstract Task WaitAsync(CancellationToken ct);
     public abstract void Close();
-
-
-    private RenderFragment BuildRender(IReadOnlyDictionary<string, object>? parameters) => builder =>
-    {
-        var seq = 0;
-
-        builder.OpenComponent<CascadingValue<IDialogInstance>>(seq++);
-        builder.AddComponentParameter(seq++, nameof(CascadingValue<IDialogInstance>.IsFixed), true);
-        builder.AddComponentParameter(seq++, nameof(CascadingValue<IDialogInstance>.Value), this);
-        builder.AddComponentParameter(seq++, nameof(CascadingValue<IDialogInstance>.ChildContent), CreateDialogMarkup(parameters));
-        builder.CloseComponent();
-    };
 
     private RenderFragment CreateDialogMarkup(IReadOnlyDictionary<string, object>? parameters) => builder =>
     {

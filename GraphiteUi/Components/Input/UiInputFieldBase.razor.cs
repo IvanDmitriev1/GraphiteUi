@@ -28,10 +28,10 @@ public abstract partial class UiInputFieldBase<TValue> : UiDebouncedInputBase<TV
     /// </remarks>
     [Parameter] public Size Size { get; set; } = Size.Medium;
 
-    private readonly string _generatedId = $"graphite-input-{Guid.NewGuid():N}";
+    private string GeneratedId { get; } = $"graphite-input-{Guid.NewGuid():N}";
     protected string InputId => AdditionalAttributes?.TryGetValue("id", out var id) == true
-        ? Convert.ToString(id, System.Globalization.CultureInfo.InvariantCulture) ?? _generatedId
-        : _generatedId;
+        ? Convert.ToString(id, System.Globalization.CultureInfo.InvariantCulture) ?? GeneratedId
+        : GeneratedId;
     protected string DescriptionId => InputId + "-description";
     protected string? DescribedBy
     {

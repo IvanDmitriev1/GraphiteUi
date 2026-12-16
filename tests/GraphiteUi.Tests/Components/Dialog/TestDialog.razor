@@ -1,0 +1,10 @@
+@namespace GraphiteUi.Tests.Components
+@inherits BaseDialog<string>
+
+<p data-part="message">@Message</p>
+<button type="button" data-part="ok" @onclick="@(() => SetResult("ok"))">OK</button>
+<button type="button" data-part="close" @onclick="Close">Close</button>
+
+@code {
+    [Parameter] public string? Message { get; set; }
+}

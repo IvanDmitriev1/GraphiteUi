@@ -6,8 +6,6 @@ namespace GraphiteUi.Components;
 
 public partial class UiDrawer : UiComponentBase
 {
-    private readonly string _toggleId = $"drawer-{Guid.NewGuid():N}";
-
     [Parameter] public bool Disabled { get; set; }
     [Parameter] public bool ShowBackdrop { get; set; } = true;
     [Parameter] public bool CloseOnEscape { get; set; } = true;
@@ -16,6 +14,5 @@ public partial class UiDrawer : UiComponentBase
     [Parameter] public RenderFragment? TriggerContent { get; set; }
     [Parameter] public RenderFragment? ChildContent { get; set; }
 
-    private string ToggleId => _toggleId;
-
+    private string ToggleId { get; } = $"drawer-{Guid.NewGuid():N}";
 }

@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Components;
 namespace GraphiteUi.Components;
 
 public partial class UiAlert : UiComponentBase
-{ 
+{
     [Parameter] public ThemeColor Color { get; set; } = ThemeColor.Primary;
     [Parameter] public string? Title { get; set; }
     [Parameter] public RenderFragment? ChildContent { get; set; }

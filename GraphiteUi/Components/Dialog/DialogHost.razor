@@ -3,5 +3,5 @@
 
 @foreach (var instance in _instances)
 {
-	@instance.Render
+	<CascadingValue TValue="IDialogInstance" Value="instance" IsFixed="true" @key="instance.Id">@instance.Render</CascadingValue>
 }

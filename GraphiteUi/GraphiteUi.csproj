@@ -1,11 +1,8 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk.Razor">
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
-    <Nullable>enable</Nullable>
-    <ImplicitUsings>enable</ImplicitUsings>
     <PackageId>GraphiteUi</PackageId>
-    <Version>0.5.7-preview.2</Version>
+    <Version>0.6.0-preview.1</Version>
     <Authors>Ivan Dmitriev</Authors>
     <Description>GraphiteUi is a Blazor UI component library for SSR and interactive rendering modes.</Description>
     <PackageTags>blazor;ui;components;razor</PackageTags>
@@ -20,13 +17,14 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<None Include="GraphiteUi.targets" Pack="true" PackagePath="buildTransitive\GraphiteUi.targets" />
+		<None Include="GraphiteUi.props" Pack="true" PackagePath="buildTransitive\GraphiteUi.props" />
 		<None Include="README.md" Pack="true" PackagePath="\" />
+		<None Include="..\docs\API.md" Pack="true" PackagePath="\" />
 		<None Update="Styles\*.css" Pack="true" PackagePath="theme\Styles\%(Filename)%(Extension)" />
 	</ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="10.0.13" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.Web" />
   </ItemGroup>
 
 </Project>

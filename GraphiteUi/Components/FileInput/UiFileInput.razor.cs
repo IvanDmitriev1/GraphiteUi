@@ -1,4 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
+using System.Globalization;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Forms;
 
@@ -11,10 +12,19 @@ public partial class UiFileInput : UiInputBase<IReadOnlyList<IBrowserFile>>
     [Parameter] public int MaxFiles { get; set; } = 10;
     [Parameter] public EventCallback<IReadOnlyList<IBrowserFile>> FilesChanged { get; set; }
 
-    protected override void OnInitialized()
+    private readonly string _errorId = $"file-input-{Guid.NewGuid():N}-error";
+    private string? _limitError;
+
+    private string? DescribedBy
     {
-        base.OnInitialized();
-        CurrentValue = [];
+        get
+        {
+            var existing = AdditionalAttributes?.TryGetValue("aria-describedby", out var value) == true
+                ? Convert.ToString(value, CultureInfo.InvariantCulture)
+                : null;
+            return _limitError is null ? existing
+                : string.IsNullOrWhiteSpace(existing) ? _errorId : existing + " " + _errorId;
+        }
     }
 
     protected override bool TryParseValueFromString(string? value,
@@ -27,10 +37,15 @@ public partial class UiFileInput : UiInputBase<IReadOnlyList<IBrowserFile>>
 
     private async Task OnFilesChangedAsync(InputFileChangeEventArgs args)
     {
-        IReadOnlyList<IBrowserFile> files = Multiple
-            ? args.GetMultipleFiles(Math.Max(1, MaxFiles))
-            : [args.File];
+        int limit = Multiple ? Math.Max(1, MaxFiles) : 1;
+        if (args.FileCount > limit)
+        {
+            _limitError = limit == 1 ? "Select 1 file." : $"Select up to {limit} files.";
+            return;
+        }
 
+        _limitError = null;
+        IReadOnlyList<IBrowserFile> files = args.GetMultipleFiles(limit);
         CurrentValue = files;
         await FilesChanged.InvokeAsync(files);
     }

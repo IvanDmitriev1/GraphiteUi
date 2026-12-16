@@ -1,7 +1,7 @@
 @namespace GraphiteUi.Components
 @inherits UiComponentBase
 
-<div data-ui="drawer" data-part="host">
+<div data-ui="drawer" data-part="host" data-close-on-escape="@CloseOnEscape.ToAttributeValue()">
     <input id="@ToggleId"
            type="checkbox"
            data-part="toggle"

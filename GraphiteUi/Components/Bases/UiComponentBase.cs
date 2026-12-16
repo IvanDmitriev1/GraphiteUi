@@ -1,5 +1,5 @@
-using Microsoft.AspNetCore.Components;
 using System.Diagnostics.CodeAnalysis;
+using Microsoft.AspNetCore.Components;
 
 namespace GraphiteUi.Components.Bases;
 
@@ -33,7 +33,16 @@ public abstract class UiComponentBase : ComponentBase, IUiComponent
     /// </para>
     /// </summary>
     [DisallowNull]
-    public ElementReference? ElementReference { get; protected set; }
+    public ElementReference? ElementReference
+    {
+        get => RootComponent?.ElementReference ?? field;
+        protected set;
+    }
+
+    /// <summary>
+    /// Gets or sets the inner component that owns the root element, for components that wrap another component.
+    /// </summary>
+    protected UiComponentBase? RootComponent { get; set; }
 
     /// <summary>
     /// Triggers a re-render of the component.

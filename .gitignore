@@ -363,3 +363,5 @@ MigrationBackup/
 FodyWeavers.xsd
 /GraphiteUi.Docs/GraphiteUi.Docs/wwwroot/app.css
 /GraphiteUi/wwwroot/css/graphite-ui.css
+/docs/superpowers
+/.claude

@@ -24,10 +24,7 @@ public partial class UiToastHost : UiComponentBase, IAsyncDisposable
 
     public void Show(ToastOptions options)
     {
-        if (options is null)
-        {
-            throw new ArgumentNullException(nameof(options));
-        }
+        ArgumentNullException.ThrowIfNull(options);
 
         _ = InvokeAsync(() =>
         {
@@ -57,7 +54,20 @@ public partial class UiToastHost : UiComponentBase, IAsyncDisposable
             ToastService.RegisterHost(this);
             ElementReference = _rootReference;
             _module = await JsRuntime.LoadModule("js/uiToast.js");
-            await _module.InvokeVoidAsync("setupUiToastHostBlazor", _rootReference);
+
+            if (_module is null)
+            {
+                return;
+            }
+
+            try
+            {
+                await _module.InvokeVoidAsync("setupUiToastHostBlazor", _rootReference);
+            }
+            catch (JSDisconnectedException)
+            {
+                // Circuit disconnected; there is no UI left to update.
+            }
         }
     }
 
@@ -79,6 +89,7 @@ public partial class UiToastHost : UiComponentBase, IAsyncDisposable
 
         await _module.HandleDispose();
         _module = null;
+        GC.SuppressFinalize(this);
     }
 
     private void AddToast(ToastOptions options)

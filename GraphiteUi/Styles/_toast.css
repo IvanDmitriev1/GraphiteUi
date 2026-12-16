@@ -12,6 +12,9 @@
         :where([data-ui="toast-host"] > [data-part="stack"]) { width: min(calc(100dvw - 2rem), 28rem); }
     }
     :where([data-ui="toast-host"] > [data-part="stack"] > [data-toast="true"]) { @apply relative pointer-events-auto w-full; }
+    /* Dark info and danger tints are translucent; a toast floats over content, so paint them on the page color. */
+    :where([data-toast="true"][data-color="info"]) { background: linear-gradient(var(--color-info-subtle) 0 0), var(--color-background); }
+    :where([data-toast="true"][data-color="danger"]) { background: linear-gradient(var(--color-danger-subtle) 0 0), var(--color-background); }
     :where([data-ui="toast-host"] > [data-part="stack"] > [data-toast="true"]:nth-child(n+3)) { display: none; }
     :where([data-ui="toast-host"] > [data-part="stack"] > [data-toast="true"] > [data-part="dismiss"]) { width: 2.5rem; height: 2.5rem; }
     @media (width >= 40rem) {

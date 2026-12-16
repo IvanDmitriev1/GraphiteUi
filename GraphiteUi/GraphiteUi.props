@@ -1,0 +1,19 @@
+<!-- Copies style-related files to the output directory of a consuming project.
+     Packed as buildTransitive\GraphiteUi.props because the Razor SDK generates buildTransitive\GraphiteUi.targets on net11+.
+     Defaults live inside the target because props are imported before the consumer's project body. -->
+<Project>
+	<Target Name="GraphiteUi_CopyThemeContents" BeforeTargets="PrepareForBuild">
+		<PropertyGroup>
+			<GraphiteUiThemeDir Condition="'$(GraphiteUiThemeDir)' == '' and '$(GraphiteUI)' != ''">$(GraphiteUI)</GraphiteUiThemeDir>
+			<GraphiteUiThemeDir Condition="'$(GraphiteUiThemeDir)' == ''">$(MSBuildProjectDirectory)\bin\GraphiteUi</GraphiteUiThemeDir>
+		</PropertyGroup>
+		<ItemGroup>
+			<GraphiteUiThemeFiles Include="$(MSBuildThisFileDirectory)..\theme\**\*" />
+		</ItemGroup>
+		<MakeDir Directories="$(GraphiteUiThemeDir)" />
+
+		<Copy SourceFiles="@(GraphiteUiThemeFiles)"
+		      DestinationFiles="@(GraphiteUiThemeFiles->'$(GraphiteUiThemeDir)/%(RecursiveDir)%(Filename)%(Extension)')"
+		      SkipUnchangedFiles="true" />
+	</Target>
+</Project>
